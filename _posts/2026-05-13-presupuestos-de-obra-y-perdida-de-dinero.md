@@ -5,61 +5,38 @@ categories: [construccion, operativa]
 tags: [presupuestos, rentabilidad, excel, control-de-obra, eficiencia]
 ---
 
-![CONTROL DE COSTES - Optimización de presupuestos de construcción](/images/sector-construccion.png)
+![Control de costes en presupuestos de construcción](/images/sector-construccion.png)
 
-¿Sigues usando el mismo Excel de hace cinco años para presupuestar tus obras? Lo que parece una herramienta "gratis" y familiar, suele ser el mayor agujero negro de rentabilidad en tu empresa. **No dejes que un error de fórmula se coma tu beneficio.**
+Excel no es el problema. El problema empieza cuando oficina y obra trabajan con cifras distintas: un precio de proveedor sin fecha, una medición que no llegó a la última versión o una fórmula que dejó fuera una partida. La suma puede ser correcta y el presupuesto, no.
 
-> ⏱️ **El dato:** Las empresas que estandarizan sus presupuestos reducen el error de cálculo en un 15% y tardan la mitad de tiempo en enviar la oferta.
+## Qué revisar antes de enviar una oferta
 
-## El problema: El Excel "Frankenstein" 
+| Comprueba | Qué dejar por escrito |
+| --- | --- |
+| Mediciones y alcance | Partida, unidad (m², m lineal, h o ud.), cantidad, qué incluye y qué queda fuera. |
+| Precios de materiales y mano de obra | Fuente, fecha, unidad, coste de compra u hora y los portes o mermas que correspondan. |
+| Costes indirectos y beneficio | Qué gastos se imputan y sobre qué base aplicas el recargo o calculas el margen. |
+| Cambios y aprobación | Número de versión, quién revisa y cuál es el PDF que recibe el cliente. |
 
-Empiezas con una plantilla limpia. Con el tiempo, añades filas, cambias precios de materiales a mano, arrastras fórmulas que no se actualizan bien... Al final, tienes un archivo que solo tú entiendes (y a veces ni eso).
+## Un ejemplo: un precio antiguo en la plantilla
 
-**El resultado:** Envías presupuestos con márgenes ajustados sin tener en cuenta las subidas reales de materiales. Llegas al final del día con la sensación de haber trabajado, pero sin saber cuánto has ganado realmente.
+**Ejemplo ficticio, sin IVA.** Una partida lleva 100 unidades. La plantilla usa **12 € por unidad**, pero la oferta vigente del proveedor indica **13,20 €**. El coste de la partida pasa de **1.200 € a 1.320 €**. Si mantienes sin cambios el resto del presupuesto y el precio de venta, esos **120 €** reducen el beneficio previsto.
 
-## La solución: Un proceso blindado y precios actualizados
+Un banco de precios como [BEDEC, del ITeC](https://itec.es/servicios/bedec/), puede servir de referencia: permite consultar precios según el territorio y el volumen de obra. Para cerrar la oferta, contrasta la referencia con el precio aplicable a tu compra y verifica qué gastos incluye.
 
-El orden operativo en la construcción no consiste en eliminar herramientas, sino en usarlas con una estructura que no dependa de tu memoria:
+## Cómo mejorar tu plantilla esta semana
 
-- **Base de precios centralizada:** Si el precio del acero sube, se actualiza en todos los presupuestos futuros automáticamente.
-- **Márgenes calculados, no estimados:** Incluye el coste por hora real, los imprevistos y los tiempos muertos.
-- **Plantillas por tipo de obra:** Cargas la estructura de un baño o una cocina y solo ajustas las mediciones específicas.
+1. **Empieza por las partidas que más pesan.** Revisa la unidad, el precio y la vigencia de las ofertas. No hace falta rehacer toda la plantilla.
+2. **Separa entradas y fórmulas.** Deja editables cantidades y precios; protege las celdas que calculan subtotales y totales. [Microsoft explica cómo bloquear celdas en Excel](https://support.microsoft.com/es-es/excel/lock-cells-to-protect-them-in-excel). Esto reduce cambios accidentales, pero no sustituye la revisión.
+3. **Prueba con una obra cerrada.** Compara los costes presupuestados con los costes registrados de materiales, horas y subcontratas. Separa los cambios de alcance y no uses el saldo bancario como medida del beneficio.
+4. **Mide en tu empresa.** Apunta cuánto tardas en preparar y revisar una oferta y qué correcciones haces antes de enviarla. Compara presupuestos de alcance parecido; el punto de partida y el resultado serán los tuyos.
 
-Mira la diferencia de tiempo en una reforma integral de 25.000 €:
+## Para ponerlo en práctica
 
-| Tarea | Sin Proceso (Manual) | Con Proceso (Ordenado) |
-|-------|----------------------|------------------------|
-| Buscar precios actualizados | 40 min (Caos) | 0 min (Automático) |
-| Cálculo de mediciones | 60 min (Riesgo) | 20 min (Estandarizado) |
-| Formato y envío PDF | 25 min | 1 min (Automático) |
-| **Total: 125 minutos** | **Total: 21 minutos** |
+El [presupuesto de obra orientativo](/presupuesto-obra/) separa materiales, mano de obra, merma, gastos generales, beneficio e IVA. Úsalo como primera estimación y valida las mediciones, los precios y las condiciones antes de enviar una propuesta real.
 
-**Estás ganando casi 2 horas por cada presupuesto enviado.**
-
-## ¿Qué necesitas para que funcione?
-
-Un sistema de presupuestación sólido requiere:
-
-- **Datos de entrada limpios:** Saber exactamente qué cuesta tu mano de obra y tus materiales hoy.
-- **Protección de fórmulas:** Bloquear el archivo para que un error de "borrar" no arruine el cálculo final.
-- **Supervisión operativa:** La herramienta ayuda, pero el criterio de qué partidas aplicar sigue siendo tuyo.
-
-> ⚠️ **Importante:** La tecnología no arregla un mal proceso. Primero ordenamos cómo quieres presupuestar, luego blindamos la herramienta para que sea infalible.
-
-## Paso a paso para recuperar el control esta semana
-
-1. **Audita tu plantilla actual:** Revisa si las sumas incluyen todas las filas nuevas que has ido añadiendo.
-2. **Crea un "Cerebro de Precios":** Una pestaña única donde estén los costes base de tus 20 materiales principales.
-3. **Bloquea las celdas:** Deja libre solo donde debas meter mediciones (m2, ml, ud).
-4. **Prueba con una obra cerrada:** Mete los datos de una obra real terminada y mira si el beneficio que te da el Excel coincide con lo que quedó en el banco.
-
-## Deja de adivinar tus márgenes
-
-No necesitas ser un experto financiero. Solo necesitas un proceso que trabaje por ti para que tú puedas estar donde más valor aportas: a pie de obra o cerrando tratos.
-
-> 📞 **¿Quieres que te ayudemos a profesionalizar tus presupuestos?** > En 20 minutos analizamos tu proceso actual y te mostramos cómo recuperar el control de tu rentabilidad.  
-> [📅 Agendar llamada →](https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria)
+Si queréis revisar cómo fluye un presupuesto entre oficina y obra, podéis [agendar una primera conversación de 15 minutos](https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria). Es informativa y no implica contratación ni pago.
 
 ---
 
-*Alonso & Espinosa · Ayudamos a pymes a recuperar el control de su operativa sin depender de una sola persona.*    
+*Alonso & Espinosa · Consultoría operativa.*
