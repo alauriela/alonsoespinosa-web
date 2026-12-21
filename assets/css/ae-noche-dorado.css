@@ -161,3 +161,139 @@ body.ae-refresh {
 .ae-refresh .ae-quick-link .ae-text-link { display:inline-flex; min-height:40px; align-items:center; }
 @media (max-width:680px) { .ae-refresh .ae-offer-grid { grid-template-columns:1fr; } }
 @media (max-width:480px) { .ae-home #inicio .ae-portraits-panel { padding:14px; } }
+
+/* Shared visual language: homepage, content, library and diagnostics. */
+.ae-refresh {
+  --ae-radius-panel: 18px;
+  --ae-radius-card: 12px;
+  --ae-radius-action: 6px;
+  --ae-gilded-line: #b0864a;
+  --ae-surface-heading: linear-gradient(90deg, #fffdfa 42%, #fffdfa00 94%),
+    repeating-linear-gradient(123deg, transparent 0 42px, #b68b561f 43px, transparent 44px 68px),
+    linear-gradient(135deg, #fffdfa, #f8f2e7);
+}
+.ae-refresh:not(.ae-home) :is(.hero,.page-header,.cabecera,.blog-header) {
+  margin-block: clamp(14px, 2.4vw, 24px) clamp(24px, 4vw, 40px);
+  padding: clamp(22px, 4.5vw, 56px);
+  border: 1px solid #e6dac8;
+  border-radius: var(--ae-radius-panel);
+  box-shadow: var(--ae-shadow);
+  background: var(--ae-surface-heading);
+  text-align: start;
+  color: var(--ae-ink);
+}
+.ae-refresh:not(.ae-home) :is(.post-header,.calculator-header,.tool-header,.article-header) {
+  padding: clamp(22px, 4.5vw, 54px);
+  background: var(--ae-surface-heading);
+  border-bottom: 1px solid #e6dac8;
+  color: var(--ae-ink);
+}
+.ae-refresh:not(.ae-home) > .calculator-header {
+  margin-inline: max(16px, calc((100% - 1120px) / 2));
+  margin-block-start: clamp(14px, 2.4vw, 24px);
+  border: 1px solid #e6dac8;
+  border-radius: var(--ae-radius-panel);
+}
+.ae-refresh .blog-header::after { content: none; }
+.ae-refresh:not(.ae-home) :is(.hero,.page-header,.cabecera,.blog-header,.post-header,.calculator-header,.tool-header,.article-header,.legal-header,.faq-wrap,.tarjeta) h1 {
+  color: var(--ae-night);
+  font-family: Lora, Georgia, serif;
+  font-size: clamp(30px, 4vw, 49px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+}
+.ae-refresh :is(.blog-header,.post-header,.calculator-header,.tool-header,.article-header,.cabecera) > p,
+.ae-refresh > .calculator-header .wrap > p,
+.ae-refresh .post-header .post-meta {
+  color: var(--ae-muted);
+  opacity: 1;
+}
+.ae-refresh:not(.ae-home) :is(.hero-eyebrow,.post-category) {
+  background: none;
+  border: 0;
+  border-inline-start: 2px solid var(--ae-gilded-line);
+  border-radius: 0;
+  padding: 0 0 0 10px;
+  color: var(--ae-gold-ink);
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .10em;
+}
+.ae-refresh:not(.ae-home) .hero-eyebrow > span { display: none; }
+.ae-refresh :is(.case-card,.resource-card,.article-card,.lab-card,.post-card,.tool-card,.team-card,.tarjeta,.testi-card,.notice,.legal-container,.faq-wrap,.calculator-container,.tool-container,.article-container,main.card,.error-card) {
+  border-radius: var(--ae-radius-card);
+  border-color: var(--ae-line);
+  box-shadow: var(--ae-shadow);
+}
+.ae-refresh .contenedor > .tarjeta:has(> h1) {
+  border-top: 2px solid var(--ae-gilded-line);
+  padding: clamp(20px, 3.5vw, 36px);
+}
+.ae-refresh .contenedor > .tarjeta > h1 { margin-block-end: 14px; }
+.ae-refresh :is(.nav-inner,.nav-mobile,.ae-mobile-menu) a.nav-cta {
+  border-radius: 999px;
+  background: var(--ae-night);
+  color: var(--ae-white);
+}
+.ae-refresh :is(.btn-primary,.btn-cal,.btn-submit,main.card > a) {
+  min-height: 44px;
+  border-radius: var(--ae-radius-action);
+  background: var(--ae-night);
+  color: var(--ae-white);
+}
+.ae-refresh :is(.btn-primary,.btn-cal,.btn-submit,main.card > a):hover { background: #273b51; color: var(--ae-white); }
+.ae-refresh :is(.btn-dl,.btn-nueva,.btn-white,.btn-sticky) {
+  border-radius: var(--ae-radius-action);
+}
+.ae-refresh .btn-dl { background: var(--ae-gold); color: var(--ae-night); }
+.ae-refresh :is(.back-link,.post-footer a) { text-decoration: underline; text-underline-offset: 3px; color: var(--ae-gold-ink); }
+.ae-refresh .contact-card > :is(h1,h2) { color: inherit; }
+.ae-refresh :is(.tool-container,.calculator-container,.article-container,.contenedor) :is(input:not([type=checkbox],[type=radio]),select,textarea):focus {
+  border-color: var(--ae-gold-ink);
+}
+.ae-refresh .ae-lab-privacy {
+  width: min(44rem, calc(100% - 32px));
+  margin: clamp(28px, 8vh, 85px) auto;
+  padding: clamp(20px, 4vw, 42px);
+  background: var(--ae-surface-heading);
+  color: var(--ae-ink);
+  border: 1px solid var(--ae-line);
+  border-radius: var(--ae-radius-panel);
+  box-shadow: var(--ae-shadow);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.65;
+}
+.ae-refresh .ae-lab-privacy h1 { color: var(--ae-night); font-family: Lora, Georgia, serif; line-height: 1.15; }
+.ae-refresh .ae-lab-privacy a { color: var(--ae-gold-ink); text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .ae-refresh:not(.ae-home) :is(.hero,.page-header,.cabecera,.blog-header) { border-radius: 13px; }
+}
+.ae-refresh .page-eyebrow { color: var(--ae-gold-ink); }
+.ae-refresh .page-eyebrow span { background: var(--ae-gilded-line); }
+.ae-refresh.ae-contact-page > nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: max(16px, calc((100% - 1120px) / 2));
+}
+.ae-refresh.ae-contact-page .contact-email { overflow-wrap: anywhere; }
+.ae-refresh.ae-contact-page .contact-card {
+  background: var(--ae-surface-heading);
+  color: var(--ae-night);
+  border: 1px solid var(--ae-line);
+  border-radius: var(--ae-radius-panel);
+  padding: clamp(24px, 5vw, 56px);
+  box-shadow: var(--ae-shadow);
+}
+.ae-refresh.ae-contact-page .contact-card p { color: var(--ae-muted); }
+.ae-refresh.ae-contact-page :is(.btn-white,.btn-ghost-white) {
+  border-radius: var(--ae-radius-action);
+  min-height: 44px;
+  white-space: normal;
+}
+.ae-refresh.ae-contact-page .btn-white { background: var(--ae-night); color: var(--ae-white); }
+.ae-refresh.ae-contact-page .btn-white:hover { background: #273b51; }
+.ae-refresh.ae-contact-page .btn-ghost-white { background: var(--ae-white); color: var(--ae-night); border-color: #aa8657; }
+.ae-refresh.ae-contact-page .btn-ghost-white:hover { background: #f3e7d4; }
