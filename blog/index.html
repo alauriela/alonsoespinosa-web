@@ -1,5 +1,6 @@
 ---
 layout: default
+ae_editorial: true
 title: Blog
 description: Artículos, guías y reflexiones de Alonso & Espinosa sobre consultoría operativa, procesos, productividad e IA aplicada con criterio en pymes.
 ---
@@ -8,7 +9,7 @@ description: Artículos, guías y reflexiones de Alonso & Espinosa sobre consult
 </style>
 <section class="blog-container">
   <header class="blog-header">
-    <div class="page-eyebrow"><span aria-hidden="true"></span>Blog</div>
+    <div class="ae-editorial-mark"><span class="ae-editorial-kicker"><span class="ae-editorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5c-2-2-5-2-9-1v15c4-1 7-1 9 1 2-2 5-2 9-1V4c-4-1-7-1-9 1Zm0 0v15m-6-12h3m6 0h3m-12 4h3m6 0h3"/></svg></span>Blog</span></div>
     <h1>Artículos sobre procesos, operativa e IA aplicada</h1>
     <p>Reflexiones, guías prácticas y aprendizajes sobre cómo ordenar procesos, reducir carga operativa y usar tecnología solo cuando aporta valor real.</p>
   </header>
@@ -16,10 +17,10 @@ description: Artículos, guías y reflexiones de Alonso & Espinosa sobre consult
   <div class="post-list">
     {% for post in site.posts %}
     <article class="post-card">
-      <a href="{{ site.baseurl }}{{ post.url }}" class="post-title">{{ post.title }}</a>
-      <div class="post-date">{{ post.date | date: "%d/%m/%Y" }}</div>
+      <time class="post-date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+      <h2 class="ae-post-heading"><a href="{{ site.baseurl }}{{ post.url }}" class="post-title">{{ post.title }}</a></h2>
       {% if post.excerpt %}<p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 180 }}</p>{% endif %}
-      <a href="{{ site.baseurl }}{{ post.url }}" class="post-link">Leer artículo →</a>
+      <a href="{{ site.baseurl }}{{ post.url }}" class="post-link">Leer artículo <span class="ae-editorial-arrow" aria-hidden="true">→</span></a>
     </article>
     {% endfor %}
   </div>
