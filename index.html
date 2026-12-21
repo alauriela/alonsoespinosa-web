@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="es">
 <head>
@@ -10,7 +12,7 @@
   <link rel="canonical" href="https://www.alonsoespinosa.com/" />
   
 <title>Alonso & Espinosa · Consultoría Operativa e IA Aplicada para Pymes</title>
-<meta name="description" content="Consultoría operativa para pymes en España. Ordenamos procesos, reducimos carga administrativa y aplicamos IA solo cuando aporta valor real. Sanitario, hostelería, renovables y construcción."/>
+<meta name="description" content="Consultoría operativa para instaladoras y pymes técnicas. Ordenamos cambios de obra, aprobaciones y documentación entre oficina y campo."/>
 
 <script type="application/ld+json">
   {
@@ -40,7 +42,7 @@
       "contactType": "sales",
       "areaServed": "ES",
       "availableLanguage": ["es"],
-      "url": "https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria"
+      "url": "{{ site.booking.url }}"
     },
     "knowsAbout": [
       "Gestión Operativa",
@@ -193,7 +195,7 @@
     .pain-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
     .pain-item:last-child{border-bottom:none;padding-bottom:0}
     .pain-quote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--text);line-height:1.45;margin-bottom:3px}
-    .pain-tag{font-size:11.5px;color:var(--celeste);font-weight:600}
+    .pain-tag{font-size:11.5px;color:#37606d;font-weight:600}
     .pain-icon{width:32px;height:32px;border-radius:10px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
     .sectors-bar{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 64px}
     .sectors-bar-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -445,14 +447,18 @@
     .btn-sticky:hover { background: #fff; transform: scale(1.05); }
     @media(max-width: 600px) { .sticky-inner span { font-size: 11px; } .btn-sticky { padding: 4px 10px; font-size: 10px; } }
 
+    @media (max-width:480px) {
+      #inicio .hero-actions { flex-direction:column; align-items:stretch; }
+      #inicio .hero-actions .btn { min-height:44px; font-size:14px; justify-content:center; text-align:center; }
+    }
   </style>
 </head>
 <body>
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
-      <span>¿Tu operativa te quita el sueño? Diagnóstico inicial en 10 días.</span>
-      <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" target="_blank" rel="noopener noreferrer" class="btn-sticky">Agendar llamada →</a>
+      <span>Cuéntanos qué se atasca en tu operativa.</span>
+      <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-sticky">Agendar llamada →</a>
     </div>
   </div>
 
@@ -460,20 +466,20 @@
 <nav>
   <div class="nav-inner">
     <a href="/" class="brand" aria-label="Alonso & Espinosa">
-      <img src="/og-image-impactful.png" alt="" class="brand-logo" aria-hidden="true">
+      <img src="/ae-logotipo-principal-final.png" alt="" class="brand-logo" aria-hidden="true">
       <span>Alonso &amp; Espinosa</span>
     </a>
 
     <div class="nav-links">
       <a href="/sectores/">Sectores</a>
-      <a href="/casos/">Casos</a>
+      <a href="/casos/">Ejemplos</a>
       <a href="/metodologia/">Metodología</a>
       <a href="/equipo/">Equipo</a>
       <a href="/recursos/">Recursos</a>
       <a href="/preguntas-frecuentes/">FAQ</a>
       <a href="/blog/">Blog</a>
       <a href="/laboratorio/">Laboratorio</a>
-      <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
+      <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
     </div>
 
     <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
@@ -483,16 +489,33 @@
 
   <div class="nav-mobile" id="navMobile" role="navigation">
     <a href="/sectores/">Sectores</a>
-    <a href="/casos/">Casos</a>
+    <a href="/casos/">Ejemplos</a>
     <a href="/metodologia/">Metodología</a>
     <a href="/equipo/">Equipo</a>
     <a href="/recursos/">Recursos</a>
     <a href="/preguntas-frecuentes/">FAQ</a>
     <a href="/blog/">Blog</a>
     <a href="/laboratorio/">Laboratorio</a>
-    <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
+    <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
   </div>
 </nav>
+
+<div id="cookie-banner" class="wrap" aria-label="Preferencias de cookies" style="padding:12px 16px;display:none;background:#fff;border-bottom:1px solid #dfe6e9;">
+  <p style="margin:0 0 12px;color:#1a1a1a;font-size:14px;line-height:1.5;">
+    Utilizamos cookies técnicas necesarias y, solo si nos das permiso, cookies analíticas para conocer el uso de la web y mejorar nuestros contenidos.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button id="accept-analytics" type="button" style="background:#2E4A5A;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">
+      Aceptar analíticas
+    </button>
+    <button id="reject-analytics" type="button" style="background:#eef3fd;color:#2E4A5A;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">
+      Rechazar
+    </button>
+    <a href="/cookies/" style="color:#2E4A5A;font-weight:700;padding:10px 0;">
+      Más información
+    </a>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -500,32 +523,14 @@
     <div class="hero-grid">
       <div>
         <div class="hero-eyebrow"><span></span>Consultoría Operativa · España · 100% Remoto</div>
-        <h1>Recupera el control<br>de tu operativa.<br><em>Sin caos, sin depender<br>de una sola persona.</em></h1>
-        <p class="hero-lead">Ayudamos a pymes con alta carga operativa a ordenar procesos, reducir tareas administrativas y recuperar claridad en el día a día. Primero entendemos cómo trabaja la empresa; después aplicamos tecnología o IA solo si aporta valor real.</p>
-        <div class="hero-metrics">
-          <div class="hero-metric">
-            <span class="hero-metric-num">35+</span>
-            <div class="hero-metric-label">años experiencia combinada</div>
-          </div>
-          
-          
-          <div class="hero-metric-sep"></div>
-          <div class="hero-metric">
-            <span class="hero-metric-num">10 días</span>
-            <div class="hero-metric-label">primer diagnóstico</div>
-          </div>
-          
-        </div>
-        <ul class="hero-bullets">
-          <li>Menos dependencia de una persona clave.</li>
-          <li>Más visibilidad de lo que pasa y de lo que cuesta.</li>
-          <li>Menos fricción interna y menos "apagar fuegos".</li>
-        </ul>
+        <h1>Que los cambios de obra no se pierdan <em>entre oficina y campo.</em></h1>
+        <p class="hero-lead">Ayudamos a instaladoras y pymes técnicas a ordenar avisos, aprobaciones y versiones para saber qué se ha acordado y quién debe actuar. Primero revisamos el proceso; después decidimos si hace falta tecnología.</p>
         <div class="hero-actions">
-          <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Agendar llamada de 20 min</a>
-          <a href="/laboratorio/" class="btn">Probar el laboratorio</a>
+          <a href="{{ site.booking.url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Agendar llamada de {{ site.booking.minutes }} min</a>
+          <a href="/casos/#ejemplo-instaladora" class="btn">Ver un ejemplo de diagnóstico</a>
         </div>
-        <p class="hero-note">Primera conversación exploratoria, sin compromiso.</p>
+        <p class="hero-note">Primera conversación sin compromiso. Si encaja, acordamos el alcance y el plazo del diagnóstico antes de empezar.</p>
+        <p class="hero-note">Más de 35 años de experiencia operativa combinada del equipo.</p>
       </div>
       <div class="hero-aside">
         <div class="pain-card">
@@ -560,18 +565,11 @@
           </div>
         </div>
 
-        <div class="log-card" style="margin-top:12px;">
-          <div class="log-card-label">
-            <span>Log Operativo</span>
-            <span><span class="log-status-dot"></span>En vivo</span>
-          </div>
-          <div id="log-container">
-            <!-- El contenido se carga dinámicamente vía JS -->
-            <p style="font-size:13px; color:var(--muted);">Cargando actividad...</p>
-          </div>
-          <div style="text-align:center; margin-top:10px;">
-            <a href="/blog/" style="font-size:12px; color:var(--celeste); font-weight:600;">Ver histórico completo →</a>
-          </div>
+        <div class="pain-card" style="margin-top:12px;">
+          <div class="pain-card-label">Ejemplo ficticio · No es un caso de cliente</div>
+          <p>Un técnico cambia el material en obra. A oficina le llega el aviso, pero el presupuesto sigue con la versión anterior.</p>
+          <p><strong>Qué revisaríamos:</strong> quién aprueba el cambio, dónde queda registrado y cómo se actualiza el presupuesto.</p>
+          <p><a href="/casos/#ejemplo-instaladora" style="font-weight:700;">Ver qué se llevaría la empresa →</a></p>
         </div>
 
       </div>
@@ -782,7 +780,7 @@
           <ul class="v-bullets">
             <li>Vinculación automática de ingredientes a platos.</li>
             <li>Actualización masiva de la carta por ingrediente.</li>
-            <li>Matriz de alérgenos técnica lista para inspección.</li>
+            <li>Resumen orientativo que requiere comprobación humana.</li>
           </ul>
           <span class="v-price">Ver demostración →</span>
         </a>
@@ -814,7 +812,7 @@
           <p>Plantilla demostrativa para revisar documentación, vencimientos y seguimiento técnico.</p>
           <ul class="v-bullets">
             <li>Seguimiento de documentación por fases.</li>
-            <li>Cumplimiento normativo en España.</li>
+            <li>Lista orientativa de documentación.</li>
             <li>Estado del proyecto en tiempo real.</li>
           </ul>
           <span class="v-price">Usar herramienta →</span>
@@ -825,8 +823,8 @@
           <p>Modelo de apoyo para revisar citaciones, tareas administrativas y carga operativa en recepción.</p>
           <ul class="v-bullets">
             <li>Gestión integrada de citas y expedientes.</li>
-            <li>Cumplimiento LOPD/RGPD automático.</li>
-            <li>Eliminación de sobrecarga en recepción.</li>
+            <li>Simulación administrativa con datos ficticios.</li>
+            <li>Ejemplo de organización de tareas en recepción.</li>
           </ul>
           <span class="v-price">Usar herramienta →</span>
         </a>
@@ -915,7 +913,7 @@
         <div class="hero-actions" style="margin-bottom:16px">
 
                     <a href="/laboratorio/" class="btn btn-primary">Abrir laboratorio</a>
-          <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" class="btn" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
+          <a href="{{ site.booking.url }}" class="btn" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
         </div>
         <div class="lab-tags">
           <span class="lab-tag">2–3 min por evaluación</span>
@@ -937,7 +935,7 @@
     <p>Explícanos brevemente dónde se está atascando la operativa de tu empresa. Revisaremos si tiene sentido ayudarte y cuál podría ser el primer paso más razonable.</p>
 
     <div class="contact-actions">
-      <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" target="_blank" rel="noopener noreferrer" class="btn btn-white">📅 Agendar llamada de 20 min →</a>
+      <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-white">📅 Agendar llamada de {{ site.booking.minutes }} min →</a>
       <a href="/laboratorio/" class="btn btn-ghost-white">Probar el laboratorio primero</a>
     </div>
 
@@ -1009,7 +1007,7 @@
       <div id="result" class="test-step">
         <div id="result-content"></div>
         <div class="hero-actions" style="justify-content:center; margin-top:24px;">
-          <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" class="btn btn-primary" target="_blank">Agendar llamada gratuita</a>
+          <a href="{{ site.booking.url }}" class="btn btn-primary" target="_blank">Agendar llamada gratuita</a>
           <a href="/laboratorio/" class="btn">Ver Laboratorio</a>
         </div>
       </div>
@@ -1035,7 +1033,7 @@
       </div>
       <div class="footer-links">
         <a href="mailto:operaciones.alonsoespinosa@outlook.com">Email</a>
-        <a href="https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
+        <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
         <a href="https://www.linkedin.com/company/111632856/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.facebook.com/profile.php?id=61588496878782" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
@@ -1069,44 +1067,7 @@
 </script>
 
 
-<script>
-const pildoras = [{"titulo": "Optimización en Clínica Dental", "descripcion": "Reducción del 20% en tiempos de espera mediante la digitalización del triaje inicial.", "categoria": "Caso Real"}, {"titulo": "Tip Operativo: La regla de los 2 minutos", "descripcion": "Si una tarea de gestión lleva menos de 2 minutos, hazla ahora. Si no, documéntala y prográmala.", "categoria": "Consejo"}, {"titulo": "Nueva funcionalidad: Calculadora Solar", "descripcion": "Actualizada la base de datos de precios de componentes fotovoltaicos para el Q2 2026.", "categoria": "Herramienta"}, {"titulo": "Estandarización en Hostelería", "descripcion": "Finalizado el manual de apertura para grupo de restauración en Sevilla. 15 procesos unificados.", "categoria": "Hito"}, {"titulo": "IA aplicada a Documentación", "descripcion": "Implementado sistema de clasificación automática de facturas para constructora mediana.", "categoria": "Innovación"}, {"titulo": "Control de Márgenes", "descripcion": "Diseño de dashboard en tiempo real para seguimiento de desviaciones en obra civil.", "categoria": "Caso Real"}, {"titulo": "Tip Operativo: El coste del cambio de contexto", "descripcion": "Agrupar tareas similares (batching) ahorra hasta un 40% de energía mental diaria.", "categoria": "Consejo"}, {"titulo": "Auditoría LOPD", "descripcion": "Revisión completa de flujos de datos en centro médico especializado. 100% cumplimiento.", "categoria": "Hito"}, {"titulo": "Mejora en Checklist Hostelería", "descripcion": "Añadida validación de cierre de caja automática al sistema de tareas diarias.", "categoria": "Herramienta"}, {"titulo": "Reducción de Burocracia", "descripcion": "Eliminados 3 pasos redundantes en el proceso de compras de una instaladora eléctrica.", "categoria": "Caso Real"}, {"titulo": "Tip Operativo: Reuniones de 15 minutos", "descripcion": "Las reuniones diarias (stand-ups) deben ser de pie y enfocadas solo en bloqueos.", "categoria": "Consejo"}, {"titulo": "Digitalización de Almacén", "descripcion": "Implementado control de stock por QR en empresa de reformas. Error de inventario reducido al 2%.", "categoria": "Hito"}, {"titulo": "Automatización de Reportes", "descripcion": "Generación automática de informes mensuales de rentabilidad para socios directores.", "categoria": "Innovación"}, {"titulo": "Tip Operativo: Inbox Zero", "descripcion": "El email es una herramienta de comunicación, no una lista de tareas. Vacíalo a diario.", "categoria": "Consejo"}, {"titulo": "Gestión de Incidencias", "descripcion": "Centralizado el canal de soporte técnico en un único panel operativo para evitar pérdidas de info.", "categoria": "Caso Real"}, {"titulo": "Tip Operativo: Documentación Viva", "descripcion": "Un proceso que no se consulta es un proceso muerto. Usa formatos visuales y accesibles.", "categoria": "Consejo"}, {"titulo": "Escandallo Automático", "descripcion": "Nueva versión del gestor de recetas con cálculo de merma real por temporada.", "categoria": "Herramienta"}, {"titulo": "IA para Resumen de Actas", "descripcion": "Integración de transcriptor IA para actas de obra, ahorrando 3 horas de redacción semanal.", "categoria": "Innovación"}, {"titulo": "Claridad en el Equipo", "descripcion": "Definición de matrices de responsabilidad (RACI) para evitar el 'pensé que lo hacías tú'.", "categoria": "Hito"}, {"titulo": "Tip Operativo: Bloques de Enfoque", "descripcion": "Reserva 90 minutos al día para trabajo profundo sin notificaciones ni interrupciones.", "categoria": "Consejo"}];
 
-function getSemanaDelAno() {
-  const today = new Date();
-  const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
-  const pastDaysOfYear = (today - firstDayOfYear) / 86400000;
-  return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
-}
-
-function renderLogSemanal() {
-  const container = document.getElementById('log-container');
-  if (!container) return;
-
-  const semana = getSemanaDelAno();
-  const totalPildoras = pildoras.length;
-  
-  // Algoritmo de selección basado en la semana actual
-  // Usamos el número de semana como semilla para elegir 3 ítems
-  const items = [];
-  for (let i = 0; i < 3; i++) {
-    const index = (semana + (i * 7)) % totalPildoras;
-    items.push(pildoras[index]);
-  }
-
-  container.innerHTML = items.map(item => `
-    <div class="log-item" style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-        <span style="font-size:10px; font-weight:700; color:var(--celeste); text-transform:uppercase;">${item.categoria}</span>
-        <span style="font-size:10px; color:var(--muted);">Activo</span>
-      </div>
-      <h4 style="font-family:var(--serif); font-size:14px; color:var(--accent); margin-bottom:3px; line-height:1.2;">${item.titulo}</h4>
-      <p style="font-size:12.5px; color:var(--muted); line-height:1.3;">${item.descripcion}</p>
-    </div>
-  `).join('');
-}
-renderLogSemanal();
-</script>
 
 
 
@@ -1144,22 +1105,7 @@ function showResult() {
   });
 </script>
 
-<div id="cookie-banner" style="position:fixed;left:20px;right:20px;bottom:20px;z-index:9999;background:#ffffff;border:1px solid #dfe6e9;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-width:720px;margin:auto;display:none;">
-  <p style="margin:0 0 12px;color:#1a1a1a;font-size:14px;line-height:1.5;">
-    Utilizamos cookies técnicas necesarias y, solo si nos das permiso, cookies analíticas para conocer el uso de la web y mejorar nuestros contenidos.
-  </p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <button id="accept-analytics" type="button" style="background:#2E4A5A;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">
-      Aceptar analíticas
-    </button>
-    <button id="reject-analytics" type="button" style="background:#eef3fd;color:#2E4A5A;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">
-      Rechazar
-    </button>
-    <a href="/cookies/" style="color:#2E4A5A;font-weight:700;padding:10px 0;">
-      Más información
-    </a>
-  </div>
-</div>
+
 
 <script>
   (function() {

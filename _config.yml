@@ -23,3 +23,7 @@ defaults:
       
 include:
   - .well-known
+
+booking:
+  url: "https://cal.eu/alonso-espinosa/primera-conversacion-exploratoria"
+  minutes: 15

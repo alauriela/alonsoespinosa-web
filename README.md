@@ -33,10 +33,14 @@ Nuestra forma de trabajar se basa en la responsabilidad y el criterio profesiona
 ---
 
 ## 🔗 Recursos y Acceso
-* **Sitio Web Oficial:** https://alauriela.github.io/alonsoespinosa-web/
-* **Laboratorio de Diagnóstico (Recurso Gratuito):** https://alauriela.github.io/laboratorio-de-diagnostico-empresarial/
+* **Sitio Web Oficial:** https://www.alonsoespinosa.com/
+* **Laboratorio de Diagnóstico (Recurso Gratuito):** https://www.alonsoespinosa.com/laboratorio/
 
 ---
+
+## Mantenimiento de las reservas
+
+Mantén la URL y la duración de la conversación en `booking`, dentro de `_config.yml`. Antes de fusionar cambios, comprueba los enlaces de inicio, contacto y ejemplos, y compara la duración publicada con la que muestra el calendario.
 
 ## 📧 Contacto
 Para conversaciones exploratorias sobre diagnósticos operativos:
