@@ -55,32 +55,34 @@ body.ae-refresh {
 .ae-refresh .ae-main { scroll-margin-top: 85px; }
 .ae-home #inicio {
   position:relative; isolation:isolate; overflow:hidden;
-  margin-top: 24px; padding: clamp(24px, 5vw, 65px); border-radius: 18px;
-  background: linear-gradient(138deg,#101d2b 4%,#17283b 100%);
-  border:1px solid #354050; color:#f6efe5; box-shadow:0 20px 46px rgba(16,29,43,.12);
+  margin-top:24px; padding:clamp(24px,5vw,65px); border-radius:18px;
+  background:linear-gradient(135deg,#fffdfa 0%,#f8f2e7 100%);
+  border:1px solid #e6dac8; color:var(--ae-ink);
+  box-shadow:0 12px 32px rgba(58,40,22,.05);
 }
 .ae-home #inicio::before {
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.30;
-  background:linear-gradient(90deg,#101d2b 36%,transparent 100%), repeating-linear-gradient(123deg,transparent 0 42px,#c7a77344 43px,transparent 44px 68px);
+  background:linear-gradient(90deg,#fffdfa 45%,transparent 100%),repeating-linear-gradient(123deg,transparent 0 42px,#b68b5640 43px,transparent 44px 68px);
 }
-.ae-home #inicio .hero-grid { grid-template-columns: 1.15fr .85fr; gap: clamp(20px,4vw,48px); align-items:center; }
-.ae-home #inicio h1 { color:#fffaf0; font-size:clamp(34px,4.35vw,62px); line-height:1.04; letter-spacing:-.03em; text-wrap:balance; }
-.ae-home #inicio h1 em { color:var(--ae-gold); }
-.ae-home #inicio .hero-lead { color:#e7dfd1; font-size:clamp(15px,1.42vw,18px); line-height:1.6; }
-.ae-home #inicio .hero-eyebrow { border:0; border-left:2px solid var(--ae-gold); border-radius:0; padding:0 0 0 10px; background:transparent; color:#eed7ad; font-size:11px; font-weight:650; letter-spacing:.11em; }
+.ae-home #inicio .hero-grid { grid-template-columns:1.15fr .85fr; gap:clamp(20px,4vw,48px); align-items:center; }
+.ae-home #inicio h1 { color:var(--ae-night); font-size:clamp(34px,4.35vw,62px); line-height:1.04; letter-spacing:-.03em; text-wrap:balance; }
+.ae-home #inicio h1 em { color:var(--ae-gold-ink); }
+.ae-home #inicio .hero-lead { color:#354353; font-size:clamp(15px,1.42vw,18px); line-height:1.6; }
+.ae-home #inicio .hero-eyebrow { border:0; border-left:2px solid #b0864a; border-radius:0; padding:0 0 0 10px; background:transparent; color:var(--ae-gold-ink); font-size:11px; font-weight:650; letter-spacing:.11em; }
 .ae-home #inicio .hero-eyebrow span { display:none; }
-.ae-home #inicio .hero-note { color:#e1d9cb; }
-.ae-home #inicio :focus-visible { outline-color:#f0d7a1; }
+.ae-home #inicio .hero-note { color:#526170; }
+.ae-home #inicio :focus-visible { outline-color:#916333; }
 .ae-home #inicio .hero-actions .btn { border-radius:6px; min-height:46px; white-space:normal; text-align:center; }
-.ae-home #inicio .hero-actions .btn-primary { background:var(--ae-gold); border-color:var(--ae-gold); color:#172635; font-weight:700; }
-.ae-home #inicio .hero-actions .btn-primary:hover { background:#ebd1a0; border-color:#ebd1a0; }
-.ae-home #inicio .hero-actions .btn:not(.btn-primary) { color:#fff7e9; background:transparent; border-color:#bca682; }
-.ae-home #inicio .hero-actions .btn:not(.btn-primary):hover { background:#29384a; }
+.ae-home #inicio .hero-actions .btn-primary { background:var(--ae-night); border-color:var(--ae-night); color:#fffdf8; font-weight:700; }
+.ae-home #inicio .hero-actions .btn-primary:hover { background:#273b51; border-color:#273b51; }
+.ae-home #inicio .hero-actions .btn:not(.btn-primary) { color:var(--ae-night); background:#fffdfa; border-color:#aa8657; }
+.ae-home #inicio .hero-actions .btn:not(.btn-primary):hover { background:#f3e7d4; }
 .ae-home #inicio .hero-aside { margin:0; }
-.ae-home #inicio .pain-card { color:#f6efe5; background:#18293af5; border-color:#6b6256; border-radius:12px; }
-.ae-home #inicio .pain-item { border-color:#5c5a57; }
-.ae-home #inicio .pain-quote,.ae-home #inicio .pain-card p { color:#f8ecd9; }
-.ae-home #inicio :is(.pain-card-label,.pain-tag,.pain-card a) { color:#efd3a1; }
+.ae-home #inicio .pain-card { color:var(--ae-ink); background:#fffdfa; border-color:#e4d8c6; border-radius:12px; }
+.ae-home #inicio .pain-card:last-child { background:#fbf6ed; border-color:#dac3a2; }
+.ae-home #inicio .pain-item { border-color:#e9dfd0; }
+.ae-home #inicio .pain-quote,.ae-home #inicio .pain-card p { color:var(--ae-ink); }
+.ae-home #inicio :is(.pain-card-label,.pain-tag,.pain-card a) { color:var(--ae-gold-ink); }
 .ae-home #inicio .pain-card a { text-decoration:underline; text-underline-offset:3px; }
 .ae-home .sectors-bar { border-color:var(--ae-line); }
 @media (max-width:900px) {
