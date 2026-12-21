@@ -133,8 +133,20 @@ body.ae-refresh {
 .ae-home #inicio .ae-portraits-panel h2 { font-size:clamp(21px,2.4vw,27px); color:#172635; letter-spacing:-.02em; margin:.25rem 0 .8rem; }
 .ae-portraits-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .ae-portraits-grid figure { margin:0; }
-.ae-portraits-grid img { display:block; width:100%; height:auto; aspect-ratio:4/4.2; object-fit:contain; border-radius:7px; background:#f0e7d8; }
-.ae-portraits-grid figcaption { margin-top:.4rem; font-size:.8rem; font-weight:650; color:#172635; line-height:1.35; }
+/* Shared frame; the source portraits are unchanged. */
+.ae-portrait-frame {
+  position:relative; display:block; aspect-ratio:1; overflow:hidden;
+  border-radius:50%; background:#f0e7d8; border:0;
+  box-shadow:0 0 0 1px #b19160, 0 0 0 4px #f4ecdf;
+}
+.ae-portrait-frame--conchi { --photo-width:133.136%; --photo-x:-26.036%; --photo-y:-18.935%; }
+.ae-portrait-frame--esperanza { --photo-width:134.239%; --photo-x:-16.848%; --photo-y:-8.152%; }
+.ae-portrait-frame img {
+  position:absolute; display:block; max-width:none; width:var(--photo-width); height:auto;
+  left:var(--photo-x); top:var(--photo-y);
+}
+.ae-portraits-grid .ae-portrait-frame { width:calc(100% - 8px); max-width:142px; margin:4px auto 0; }
+.ae-portraits-grid figcaption { margin-top:.55rem; text-align:center; font-size:.8rem; font-weight:650; color:#172635; line-height:1.35; }
 .ae-portraits-panel a,.ae-refresh .ae-text-link { color:#76552a; font-size:.9rem; font-weight:670; text-decoration:underline; text-underline-offset:3px; }
 .ae-portraits-panel a { display:inline-flex; min-height:36px; align-items:center; margin-top:.3rem; }
 .ae-refresh .ae-offer { margin-block:clamp(36px,6vw,72px); scroll-margin-top:94px; }
