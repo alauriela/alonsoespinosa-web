@@ -131,7 +131,7 @@
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
       <span>Estima costes y márgenes básicos antes de preparar una propuesta.</span>
-      <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-sticky">📅 Agendar llamada</a>
+      <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-sticky">Agendar llamada</a>
     </div>
   </div>
 
@@ -308,7 +308,7 @@
               <div class="result-value" id="totalPendiente">€ 0,00</div>
             </div>
             <div class="result-item">
-              <div class="result-label">Margen Bruto %</div>
+              <div class="result-label">Beneficio / base sin IVA (%)</div>
               <div class="result-value" id="margenPorcentaje">0,00%</div>
             </div>
           </div>
@@ -319,15 +319,15 @@
             <button type="button" id="resetForm" class="btn-cal ae-tool-button ae-tool-button--secondary">Limpiar datos</button>
           </div>
           <div class="cta-section">
-            <div class="cta-title">🔧 ¿Quieres ordenar mejor tus presupuestos de obra?</div>
+            <div class="cta-title">¿Quieres ordenar mejor tus presupuestos de obra?</div>
             <p>Ayudamos a estructurar costes, criterios de margen y seguimiento de propuestas para reducir improvisación antes de enviar una oferta.</p>
             <p style="font-size: 0.85em; opacity: 0.9;">Costes · Márgenes · Materiales · Mano de obra · Seguimiento de propuestas</p>
-            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">📅 Agendar conversación</a>
+            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">Agendar conversación</a>
           </div>
 
           <div class="note">
-            <strong>⚠️ Nota importante:</strong>
-            Esta herramienta es orientativa y sirve como apoyo para revisar costes básicos, márgenes e impuestos configurables. No sustituye la revisión técnica, comercial, contable, fiscal o normativa de un presupuesto real. No introduzcas datos personales, información confidencial ni datos sensibles.
+            <strong>Nota importante:</strong>
+            Esta herramienta es orientativa. Aplica la merma solo a los materiales y calcula los gastos generales y el beneficio sobre el coste de ejecución material. La retención de garantía de esta simulación se aplica sobre el total con IVA; verifica si esa base y los porcentajes corresponden a tu contrato. No sustituye la revisión técnica, comercial, contable, fiscal o normativa de un presupuesto real. No introduzcas datos personales, información confidencial ni datos sensibles.
           </div>
         </div>
       </form>
@@ -440,8 +440,7 @@
     const totalPendiente = totalPresupuesto - retencion;
 
     // Margen
-    const margenBruto = totalPresupuesto - costeEjecucion;
-    const margenPorcentaje = costeEjecucion > 0 ? (margenBruto / costeEjecucion) * 100 : 0;
+    const margenPorcentaje = baseImponible > 0 ? (beneficio / baseImponible) * 100 : 0;
 
     // Actualizar resultados
     document.getElementById('totalMateriales').textContent = formatCurrency(totalMateriales);
@@ -455,7 +454,7 @@
     document.getElementById('totalPresupuesto').textContent = formatCurrency(totalPresupuesto);
     document.getElementById('retencion').textContent = formatCurrency(retencion);
     document.getElementById('totalPendiente').textContent = formatCurrency(totalPendiente);
-    document.getElementById('margenPorcentaje').textContent = margenPorcentaje.toFixed(2) + '%';
+    document.getElementById('margenPorcentaje').textContent = margenPorcentaje.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
   }
 
   // Adjuntar listeners a filas existentes
@@ -507,7 +506,7 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
       <div style="font-family: 'Lora', Georgia, serif; color: #1a1a1a; padding: 40px; background: white;">
         <div style="text-align: center; border-bottom: 2px solid #5AD1E5; padding-bottom: 20px; margin-bottom: 30px;">
           <img src="https://www.alonsoespinosa.com/og-image-impactful.png" alt="Alonso & Espinosa" style="height: 60px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto;">
-          <div style="font-size: 26px; font-weight: 600; color: #2E4A5A; margin-bottom: 5px;">🏗️ Presupuesto de obra orientativo</div>
+          <div style="font-size: 26px; font-weight: 600; color: #2E4A5A; margin-bottom: 5px;">Presupuesto de obra orientativo</div>
           <div style="font-size: 13px; color: #6b6b6b; letter-spacing: 0.5px; text-transform: uppercase;">Alonso & Espinosa · Consultoría Operativa</div>
         </div>
         
@@ -564,7 +563,7 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
         
         <div style="background: white; border: 1px solid #dfe6e9; border-radius: 12px; padding: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <div style="font-size: 12px; color: #6b6b6b; text-transform: uppercase; margin-bottom: 5px; font-weight: 600;">Margen Operativo Bruto</div>
+            <div style="font-size: 12px; color: #6b6b6b; text-transform: uppercase; margin-bottom: 5px; font-weight: 600;">Beneficio / base sin IVA</div>
             <div style="font-size: 24px; font-weight: 700; color: #5AD1E5;">${margenP}</div>
           </div>
           <div style="text-align: right; font-size: 11px; color: #6b6b6b; max-width: 250px;">
@@ -601,7 +600,12 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
   
   // Función para exportar a CSV
   document.getElementById('downloadCsv').addEventListener('click', function() {
-    let csv = 'PRESUPUESTO DE OBRA ORIENTATIVO\n';
+    const asCsv = value => {
+      const raw = String(value ?? '');
+      const safe = /^[\s\u0000-\u001F]*[=+\-@]/.test(raw) || /^[\t\r\n]/.test(raw) ? "'" + raw : raw;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    let csv = '\uFEFFPRESUPUESTO DE OBRA ORIENTATIVO\n';
     csv += 'Fecha: ' + new Date().toLocaleDateString('es-ES') + '\n\n';
     
     csv += 'MATERIALES\n';
@@ -611,7 +615,7 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
       const price = row.querySelector('.material-price').value;
       const qty = row.querySelector('.material-qty').value;
       const subtotal = (price * qty).toFixed(2);
-      csv += `"${desc}",${price},${qty},${subtotal}\n`;
+      csv += `${asCsv(desc)},${price},${qty},${subtotal}\n`;
     });
     
     csv += '\nMANO DE OBRA\n';
@@ -621,16 +625,16 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
       const price = row.querySelector('.labor-price').value;
       const hours = row.querySelector('.labor-hours').value;
       const subtotal = (price * hours).toFixed(2);
-      csv += `"${desc}",${price},${hours},${subtotal}\n`;
+      csv += `${asCsv(desc)},${price},${hours},${subtotal}\n`;
     });
     
     csv += '\nRESULTADOS ORIENTATIVOS\n';
     csv += 'Concepto,Valor\n';
-    csv += `Total Materiales,${document.getElementById('totalMateriales').textContent}\n`;
-    csv += `Total Mano Obra,${document.getElementById('totalManoObra').textContent}\n`;
-    csv += `Coste Ejecución,${document.getElementById('costeEjecucion').textContent}\n`;
-    csv += `Total orientativo,${document.getElementById('totalPresupuesto').textContent}\n`;
-    csv += `Margen,${document.getElementById('margenPorcentaje').textContent}\n`;
+    csv += `Total Materiales,${asCsv(document.getElementById('totalMateriales').textContent)}\n`;
+    csv += `Total Mano Obra,${asCsv(document.getElementById('totalManoObra').textContent)}\n`;
+    csv += `Coste Ejecución,${asCsv(document.getElementById('costeEjecucion').textContent)}\n`;
+    csv += `Total orientativo,${asCsv(document.getElementById('totalPresupuesto').textContent)}\n`;
+    csv += `Beneficio sobre base sin IVA,${asCsv(document.getElementById('margenPorcentaje').textContent)}\n`;
     
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');

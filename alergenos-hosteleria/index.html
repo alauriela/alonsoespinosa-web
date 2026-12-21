@@ -516,6 +516,11 @@
       border-color: var(--accent);
     }
 
+    .allergen-chip input:focus-visible + span {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
     .allergen-chip:hover span {
       border-color: var(--celeste);
     }
@@ -869,18 +874,18 @@
           <strong>¿Quieres ordenar este proceso en tu negocio?</strong>
           <small>Podemos ayudarte a revisar el flujo real y definir una solución proporcionada</small>
         </div>
-        <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-dl">📅 Agendar conversación</a>
+        <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-dl">Agendar conversación</a>
       </div>
 
       <h2>Los 14 alérgenos de declaración obligatoria</h2>
-      <p>El recurso contempla los grupos de alérgenos de declaración obligatoria, como base para una revisión interna ordenada:</p>
+      <p>Nombres abreviados de las categorías del <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32011R1169" target="_blank" rel="noopener noreferrer">anexo II del Reglamento (UE) 1169/2011</a>. Consulta allí los ingredientes incluidos, las excepciones y el umbral aplicable al dióxido de azufre y los sulfitos.</p>
       <div class="alergenos-grid">
-        <div class="alergeno-tag">Gluten</div><div class="alergeno-tag">Crustáceos</div>
+        <div class="alergeno-tag">Cereales que contienen gluten</div><div class="alergeno-tag">Crustáceos</div>
         <div class="alergeno-tag">Huevos</div><div class="alergeno-tag">Pescado</div>
         <div class="alergeno-tag">Cacahuetes</div><div class="alergeno-tag">Soja</div>
-        <div class="alergeno-tag">Lácteos</div><div class="alergeno-tag">Frutos de cáscara</div>
+        <div class="alergeno-tag">Leche y derivados (incluida la lactosa)</div><div class="alergeno-tag">Frutos de cáscara</div>
         <div class="alergeno-tag">Apio</div><div class="alergeno-tag">Mostaza</div>
-        <div class="alergeno-tag">Sésamo</div><div class="alergeno-tag">Sulfitos</div>
+        <div class="alergeno-tag">Sésamo</div><div class="alergeno-tag">Dióxido de azufre y sulfitos</div>
         <div class="alergeno-tag">Altramuces</div><div class="alergeno-tag">Moluscos</div>
       </div>
 
@@ -933,20 +938,20 @@
           <div class="allergen-selector">
             <label>¿Hay alérgenos declarados en esta simulación? (marcar todos los que apliquen)</label>
             <div class="allergen-chips">
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Gluten"><span>🌾 Gluten</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Lactosa"><span>🥛 Lactosa</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Frutos Secos"><span>🥜 Frutos Secos</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Huevo"><span>🥚 Huevo</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Marisco"><span>🦐 Marisco</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Pescado"><span>🐟 Pescado</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Soja"><span>🫘 Soja</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Apio"><span>🌿 Apio</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Mostaza"><span>🟡 Mostaza</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Sésamo"><span>⚪ Sésamo</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Sulfitos"><span>🍷 Sulfitos</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Moluscos"><span>🦪 Moluscos</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Altramuz"><span>🟠 Altramuz</span></label>
-              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Cacahuete"><span>🥜 Cacahuete</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Cereales que contienen gluten"><span>Cereales que contienen gluten</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Crustáceos"><span>Crustáceos</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Huevos"><span>Huevos</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Pescado"><span>Pescado</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Cacahuetes"><span>Cacahuetes</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Soja"><span>Soja</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Leche y derivados (incluida la lactosa)"><span>Leche y derivados (incluida la lactosa)</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Frutos de cáscara"><span>Frutos de cáscara</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Apio"><span>Apio</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Mostaza"><span>Mostaza</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Sésamo"><span>Sésamo</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Dióxido de azufre y sulfitos"><span>Dióxido de azufre y sulfitos</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Altramuces"><span>Altramuces</span></label>
+              <label class="allergen-chip"><input type="checkbox" name="alergenos" value="Moluscos"><span>Moluscos</span></label>
             </div>
           </div>
 
@@ -960,7 +965,7 @@
         </form>
 
         <div class="booking-confirm" id="bookingConfirm">
-          <div class="confirm-icon" id="confirmIcon">✅</div>
+          <div class="confirm-icon" id="confirmIcon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
           <div class="confirm-title" id="confirmTitle">Simulación generada correctamente</div>
           <div class="confirm-sub" id="confirmSub">Esta demo muestra cómo podría funcionar un flujo operativo, sin enviar datos ni conectar con sistemas externos.</div>
 
@@ -971,7 +976,7 @@
           </div>
 
           <div class="confirm-notion-note">
-            <strong>⚡ Simulación operativa</strong>
+            <strong>Simulación operativa</strong>
             Formulario web → Validación local → Confirmación visual de ejemplo, sin envío externo
           </div>
 
@@ -1058,16 +1063,16 @@
       detalle('Hora', hora)
     ];
     if (hayAlergenos) {
-      detalles.push(detalle('⚠️ Alérgenos declarados', alergenos.join(' · '), 'confirm-alergenos'));
+      detalles.push(detalle('Alérgenos declarados', alergenos.join(' · '), 'confirm-alergenos'));
     }
     document.getElementById('confirmData').replaceChildren(...detalles);
 
     const badge = document.getElementById('confirmBadge');
     if (hayAlergenos) {
-      badge.textContent = '⚠️ Alérgenos declarados — Revisión interna necesaria';
+      badge.textContent = 'Alérgenos declarados — Revisión interna necesaria';
       badge.className = 'confirm-badge alerta';
     } else {
-      badge.textContent = 'Sin alérgenos declarados en esta simulación';
+      badge.textContent = 'Sin categorías seleccionadas en esta simulación. No acredita ausencia de alérgenos.';
       badge.className = 'confirm-badge seguro';
     }
 

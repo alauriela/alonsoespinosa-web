@@ -594,20 +594,20 @@
           </div>
 
           <div id="statusMessage" class="status-message pending">
-            ⏳ Documentación en revisión
+            Documentación en revisión
           </div>
 
           <div class="cta-section">
             <div class="cta-title">¿Quieres ordenar la gestión documental de tus proyectos?</div>
             <p>Diseñamos sistemas sencillos para que tu empresa instaladora controle documentación, fases y seguimiento sin depender de memoria, correos sueltos o carpetas dispersas.</p>
             <p style="font-size: 0.85em; opacity: 0.9;">Documentación · Seguimiento · Responsables · Avisos internos · Control de proyectos</p>
-            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">📅 Agendar conversación exploratoria</a>
-            <button type="button" class="btn-reset" onclick="resetCertifications()">🔄 Reiniciar revisión</button>
+            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">Agendar conversación exploratoria</a>
+            <button type="button" class="btn-reset" onclick="resetCertifications()">Reiniciar revisión</button>
           </div>
 
           <div class="note">
-            <strong>💡 Nota importante:</strong>
-            Esta plantilla es una herramienta orientativa de control interno. La información marcada se guarda localmente en el navegador de este dispositivo. Alonso &amp; Espinosa no recibe, almacena ni accede a estos datos. Los requisitos, plazos y trámites pueden variar según potencia, tipo de instalación, comunidad autónoma, municipio y normativa aplicable. No sustituye la revisión técnica, jurídica o administrativa de un proyecto real.
+            <strong>Nota importante:</strong>
+            Esta plantilla es una herramienta orientativa de control interno. Las marcas sirven para la revisión en pantalla; la herramienta no ofrece un registro persistente por proyecto. Alonso &amp; Espinosa no recibe, almacena ni accede a estos datos. Los requisitos, plazos y trámites pueden variar según potencia, tipo de instalación, comunidad autónoma, municipio y normativa aplicable. No sustituye la revisión técnica, jurídica o administrativa de un proyecto real.
           </div>
         </div>
       </form>
@@ -666,15 +666,15 @@
     progressFill.style.width = percent + '%';
 
     if (percent === 100) {
-      statusMessage.textContent = '✅ Revisión documental completada';
+      statusMessage.textContent = 'Todos los elementos de la lista están marcados';
       statusMessage.classList.remove('pending');
       statusMessage.classList.add('ready');
     } else if (percent >= 70) {
-      statusMessage.textContent = '⏳ Revisión avanzada (' + pending + ' elementos pendientes)';
+      statusMessage.textContent = 'Revisión avanzada (' + pending + ' elementos pendientes)';
       statusMessage.classList.remove('ready');
       statusMessage.classList.add('pending');
     } else {
-      statusMessage.textContent = '⏳ Documentación en revisión (' + pending + ' elementos pendientes)';
+      statusMessage.textContent = 'Documentación en revisión (' + pending + ' elementos pendientes)';
       statusMessage.classList.remove('ready');
       statusMessage.classList.add('pending');
     }

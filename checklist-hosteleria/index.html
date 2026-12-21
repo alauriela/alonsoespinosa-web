@@ -764,7 +764,7 @@
       <div class="header-text">
         <div class="ae-tool-identity"><span class="ae-tool-sector"><span class="ae-tool-sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 11V4h14v16H5v-6m3-5 1.5 1.5L12 8m2 1.5h2M8 15l1.5 1.5L12 14m2 1.5h2M9 2h6v4H9z"/></svg></span>Hostelería</span><a class="ae-tool-back" href="/recursos/"><span aria-hidden="true">←</span> Volver a Recursos</a></div>
       <h1>Checklist de apertura en hostelería</h1>
-        <p>Guía práctica para revisar tareas de apertura y reducir olvidos en sala o cocina.</p>
+        <p>Lista de apertura para sala y cocina. El progreso se conserva en este navegador; no se comparte entre dispositivos ni sustituye los registros internos del establecimiento.</p>
         <!-- Fecha solo visible en el PDF -->
         <span class="print-date print-only" id="printDate"></span>
       </div>
@@ -950,17 +950,17 @@
           </div>
 
           <div id="statusMessage" class="status-message pending">
-            ⏳ Revisar pendientes
+            Revisar pendientes
           </div>
 
           <div class="cta-section">
-            <div class="cta-title">🚀 ¿Quieres ordenar la operativa de tu restaurante?</div>
+            <div class="cta-title">¿Quieres ordenar la operativa de tu restaurante?</div>
             <p>Podemos ayudarte a revisar cómo se preparan la apertura, el servicio y el cierre para reducir improvisación y trabajar con criterios más claros.</p>
             <p style="font-size: 0.85em; opacity: 0.9;">Checklists · Turnos · Comunicación interna · Revisión de tareas</p>
-            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">📅 Agendar conversación exploratoria</a>
-            <button type="button" class="btn-reset" onclick="resetChecklist()">🔄 Reiniciar Checklist</button>
+            <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn-cal">Agendar conversación exploratoria</a>
+            <button type="button" class="btn-reset" onclick="resetChecklist()">Reiniciar lista de apertura</button>
             <!-- ── NUEVO botón PDF ── -->
-            <button type="button" class="btn-print" onclick="printChecklist()">🖨️ Guardar como PDF</button>
+            <button type="button" class="btn-print" onclick="printChecklist()">Guardar como PDF</button>
           </div>
 
           <!-- Pie de página que solo aparece al imprimir -->
@@ -970,7 +970,7 @@
           </div>
 
           <div class="note">
-            <strong>💡 Consejo:</strong>
+            <strong>Consejo:</strong>
             Este checklist se guarda localmente en el navegador de este dispositivo. Alonso &amp; Espinosa no recibe, almacena ni accede a estos datos. No introduzcas información personal, sensible o confidencial. Reinicia la herramienta cuando quieras empezar una nueva revisión.
           </div>
         </div>
@@ -1036,11 +1036,11 @@
     progressFill.style.width    = percent + '%';
 
     if (percent === 100) {
-      statusMessage.textContent = '✅ Revisión completada';
+      statusMessage.textContent = 'Revisión completada';
       statusMessage.classList.remove('pending');
       statusMessage.classList.add('ready');
     } else {
-      statusMessage.textContent = '⏳ Revisar pendientes (' + pending + ' tareas)';
+      statusMessage.textContent = 'Revisar pendientes (' + pending + ' tareas)';
       statusMessage.classList.remove('ready');
       statusMessage.classList.add('pending');
     }

@@ -541,24 +541,26 @@
         </div>
 
         <div class="form-section">
-          <h3><span class="solar-icon solar-icon--panel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h16M6 17v-4m6 4v-7m6 7V6M5 10l5-3 3 1 6-5m-4 0h4v4"/></svg></span> Margen y Rentabilidad</h3>
+          <h3><span class="solar-icon solar-icon--panel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h16M6 17v-4m6 4v-7m6 7V6M5 10l5-3 3 1 6-5m-4 0h4v4"/></svg></span> Precio y ahorro</h3>
           
           <div class="slider-group">
             <div class="slider-label">
-              <label>Margen de Beneficio (%)</label>
+              <label for="margin">Recargo sobre el coste (%)</label>
               <span id="marginValue">25%</span>
             </div>
-            <input type="range" id="margin" min="5" max="50" value="25" step="1">
+            <input type="range" id="margin" min="0" max="50" value="25" step="1">
           </div>
 
           <div class="input-group">
             <div class="form-group">
-              <label for="annualConsumption">Consumo Anual Estimado (kWh)</label>
-              <input type="number" id="annualConsumption" value="6000" step="100">
+              <label for="annualConsumption">Energía solar autoconsumida al año (kWh)</label>
+              <input type="number" id="annualConsumption" min="0" placeholder="Ej.: 3.000" step="any" aria-describedby="solarEnergyHelp">
+              <small id="solarEnergyHelp">Introduce la energía solar que prevés consumir, no tu consumo total ni los excedentes.</small>
             </div>
             <div class="form-group">
-              <label for="electricityPrice">Precio Electricidad (€/kWh)</label>
-              <input type="number" id="electricityPrice" value="0.25" step="0.01">
+              <label for="electricityPrice">Precio evitado por kWh (€/kWh)</label>
+              <input type="number" id="electricityPrice" min="0" placeholder="Ej.: 0,25" step="any" aria-describedby="solarPriceHelp">
+              <small id="solarPriceHelp">Usa el coste variable de la energía que dejarías de comprar, sin cuotas fijas.</small>
             </div>
           </div>
         </div>
@@ -582,23 +584,23 @@
               <div class="result-value" id="totalCost">€ 5,764</div>
             </div>
             <div class="result-item">
-              <div class="result-label">Margen Bruto</div>
+              <div class="result-label">Recargo sobre el coste</div>
               <div class="result-value highlight" id="marginAmount">€ 1,441</div>
             </div>
           </div>
 
           <div class="result-grid">
             <div class="result-item">
-              <div class="result-label">Precio orientativo final</div>
+              <div class="result-label">Precio orientativo sin IVA</div>
               <div class="result-value highlight" id="finalPrice">€ 7,205</div>
             </div>
             <div class="result-item">
-              <div class="result-label">Ahorro anual estimado</div>
-              <div class="result-value" id="annualSavings">€ 1,500</div>
+              <div class="result-label">Ahorro anual por autoconsumo</div>
+              <div class="result-value" id="annualSavings">Sin estimar</div>
             </div>
             <div class="result-item">
-              <div class="result-label">Retorno estimado (años)</div>
-              <div class="result-value" id="roi">4.8</div>
+              <div class="result-label">Retorno simple (años)</div>
+              <div class="result-value" id="roi">Sin estimar</div>
             </div>
             <div class="result-item">
               <div class="result-label">€ por kW Instalado</div>
@@ -625,7 +627,7 @@
 
           <div class="note">
             <strong><span class="solar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span> Nota Importante:</strong>
-            Esta calculadora es una herramienta orientativa de apoyo. Los precios, consumos, ahorro estimado, márgenes y retorno deben revisarse según cada proyecto, proveedor, zona y criterio profesional. No sustituye la revisión técnica, comercial, financiera ni normativa de una propuesta real. Evita introducir datos personales o información sensible.
+            Se estiman módulos de 450 W, redondeando al alza. El tipo de cubierta solo sirve como referencia: ajusta el coste de estructura. El precio orientativo no incluye IVA. El retorno simple se calcula dividiendo ese precio entre el ahorro por autoconsumo; no incluye compensación de excedentes, financiación, mantenimiento ni cambios de tarifa. No sustituye la revisión técnica, comercial, financiera ni normativa de una propuesta real. Evita introducir datos personales o información sensible.
           </div>
         </div>
       </form>
@@ -682,19 +684,25 @@
     return '€ ' + value.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
   }
 
+  function enteredCost(field) {
+    const value = Number(field.value);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  }
+
   function calculate() {
-    const kw = parseFloat(powerKw.value) || 5;
-    const panelP = parseFloat(panelPrice.value) || 107.1;
-    const inverterP = parseFloat(inverterPrice.value) || 980;
-    const structureP = parseFloat(structurePrice.value) || 441;
-    const cablingP = parseFloat(cablingPrice.value) || 150;
-    const protectionsP = parseFloat(protectionsPrice.value) || 220;
-    const monitoringP = parseFloat(monitoringPrice.value) || 180;
-    const labor = parseFloat(laborCost.value) || 1036;
-    const services = parseFloat(servicesCost.value) || 1580;
-    const marginPercent = parseFloat(margin.value) || 25;
-    const consumption = parseFloat(annualConsumption.value) || 6000;
-    const elecPrice = parseFloat(electricityPrice.value) || 0.25;
+    const kw = Math.max(1, parseFloat(powerKw.value) || 5);
+    const panelP = enteredCost(panelPrice);
+    const inverterP = enteredCost(inverterPrice);
+    const structureP = enteredCost(structurePrice);
+    const cablingP = enteredCost(cablingPrice);
+    const protectionsP = enteredCost(protectionsPrice);
+    const monitoringP = enteredCost(monitoringPrice);
+    const labor = enteredCost(laborCost);
+    const services = enteredCost(servicesCost);
+    const marginPercent = Number(margin.value);
+    const selfConsumption = parseFloat(annualConsumption.value);
+    const elecPrice = parseFloat(electricityPrice.value);
+    const hasSavingsEstimate = Number.isFinite(selfConsumption) && selfConsumption >= 0 && Number.isFinite(elecPrice) && elecPrice >= 0;
 
     const panelsNeeded = Math.ceil((kw * 1000) / 450);
     const panelsCost = panelsNeeded * panelP;
@@ -703,8 +711,8 @@
     const projectTotalCost = totalMaterialsCost + laborServicesCost;
     const marginBruto = projectTotalCost * (marginPercent / 100);
     const finalPriceValue = projectTotalCost + marginBruto;
-    const annualSavingsValue = consumption * elecPrice;
-    const roiValue = finalPriceValue / annualSavingsValue;
+    const annualSavingsValue = hasSavingsEstimate ? selfConsumption * elecPrice : null;
+    const roiValue = annualSavingsValue > 0 ? finalPriceValue / annualSavingsValue : null;
     const pricePerKwValue = finalPriceValue / kw;
 
     totalMaterials.textContent = formatCurrency(totalMaterialsCost);
@@ -712,8 +720,8 @@
     totalCost.textContent = formatCurrency(projectTotalCost);
     marginAmount.textContent = formatCurrency(marginBruto);
     finalPrice.textContent = formatCurrency(finalPriceValue);
-    annualSavings.textContent = formatCurrency(annualSavingsValue);
-    roi.textContent = roiValue.toFixed(1);
+    annualSavings.textContent = annualSavingsValue === null ? 'Sin estimar' : formatCurrency(annualSavingsValue);
+    roi.textContent = roiValue === null ? 'Sin estimar' : roiValue.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     pricePerKw.textContent = formatCurrency(pricePerKwValue);
     marginValue.textContent = marginPercent + '%';
     
@@ -734,7 +742,7 @@
     if (!ctx) return;
     
     const data = {
-      labels: ['Materiales', 'Mano de Obra', 'Margen'],
+      labels: ['Materiales', 'Mano de obra y servicios', 'Recargo'],
       datasets: [{
         data: [materials, labor, margin],
         backgroundColor: ['#2E4A5A', '#3E6B7B', '#5AD1E5'],
@@ -795,7 +803,7 @@
   })[char]);
     const clientNameRaw = document.getElementById('clientName')?.value || 'Proyecto'; 
     const clientName = escapeHTML(clientNameRaw);
-const kw = parseFloat(powerKw.value) || 5;
+const kw = Math.max(1, parseFloat(powerKw.value) || 5);
 
 const safeFinalPrice = escapeHTML(finalPrice.textContent);
 const safeMarginValue = escapeHTML(marginValue.textContent);
@@ -840,18 +848,18 @@ document.body.appendChild(element);
                 <div style="font-size: 16px; font-weight: 700; color: #2E4A5A;">${kw} kW</div>
               </td>
               <td style="width: 50%; padding: 8px; vertical-align: top;">
-                <div style="font-size: 11px; color: #6b6b6b;">Precio Final</div>
+                <div style="font-size: 11px; color: #6b6b6b;">Precio orientativo sin IVA</div>
                 <div style="font-size: 16px; font-weight: 700; color: #5AD1E5;">${safeFinalPrice}</div>
               </td>
             </tr>
             <tr>
               <td style="width: 50%; padding: 8px; vertical-align: top;">
-                <div style="font-size: 11px; color: #6b6b6b;">Margen</div>
+                <div style="font-size: 11px; color: #6b6b6b;">Recargo aplicado</div>
                 <div style="font-size: 16px; font-weight: 700; color: #2E4A5A;">${safeMarginValue}</div>
               </td>
               <td style="width: 50%; padding: 8px; vertical-align: top;">
-                <div style="font-size: 11px; color: #6b6b6b;">Retorno estimado</div>
-                <div style="font-size: 16px; font-weight: 700; color: #2E4A5A;">${safeRoi} años</div>
+                <div style="font-size: 11px; color: #6b6b6b;">Retorno simple (años)</div>
+                <div style="font-size: 16px; font-weight: 700; color: #2E4A5A;">${safeRoi}</div>
               </td>
             </tr>
           </table>
@@ -866,13 +874,14 @@ document.body.appendChild(element);
             </tr>
             <tr>
               <td style="width: 50%; padding: 6px; vertical-align: top;"><span style="color: #6b6b6b;">Coste total:</span> <strong style="color: #2E4A5A;">${safeTotalCost}</strong></td>
-              <td style="width: 50%; padding: 6px; vertical-align: top;"><span style="color: #6b6b6b;">Margen Bruto:</span> <strong style="color: #5AD1E5;">${safeMarginAmount}</strong></td>
+              <td style="width: 50%; padding: 6px; vertical-align: top;"><span style="color: #6b6b6b;">Recargo sobre el coste:</span> <strong style="color: #5AD1E5;">${safeMarginAmount}</strong></td>
             </tr>
           </table>
         </div>
         
         <div style="background: #f4f7f9; padding: 15px; border-radius: 8px; border-top: 2px solid #5AD1E5; margin-top: 30px; padding-top: 20px; text-align: center; font-size: 11px; color: #6b6b6b;">
           <div style="margin-bottom: 8px;">Alonso & Espinosa · Consultoría Operativa</div>
+          <div>Se estiman módulos de 450 W, redondeando al alza. El tipo de cubierta solo sirve como referencia: ajusta el coste de estructura. El precio orientativo no incluye IVA. El retorno simple se calcula dividiendo ese precio entre el ahorro por autoconsumo; no incluye compensación de excedentes, financiación, mantenimiento ni cambios de tarifa.</div>
           <div>www.alonsoespinosa.com · operaciones.alonsoespinosa@outlook.com</div>
         </div>
       </div>
