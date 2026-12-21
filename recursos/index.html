@@ -513,6 +513,18 @@
     .btn-sticky:hover { background: #fff; transform: scale(1.05); }
     @media(max-width: 600px) { .sticky-inner span { font-size: 11px; } .btn-sticky { padding: 4px 10px; font-size: 10px; } }
 
+    .ae-resource-reading{margin:2.5rem 0 2rem;padding:clamp(1.05rem,3vw,2rem);background:var(--ae-surface,#fffdf9);border:1px solid var(--line,#e3dbcf);border-radius:18px;scroll-margin-top:7rem}
+    .ae-resource-reading-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.05rem}
+    .ae-resource-reading h2{margin:0 0 .35rem;font-family:var(--serif,Georgia,serif);font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;color:#142332}
+    .ae-resource-reading p{margin:0;color:#526371}
+    .ae-resource-archive{display:inline-flex;gap:.45rem;align-items:center;color:#785019;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+    .ae-resource-reading-list{list-style:none;padding:0;margin:0}
+    .ae-resource-reading-list a{display:grid;grid-template-columns:6.4rem minmax(0,1fr) auto;gap:.25rem .9rem;align-items:baseline;color:#142332;font-weight:650;padding:.82rem .15rem;border-top:1px solid var(--line,#e3dbcf)}
+    .ae-resource-reading-list time{font-weight:500;font-size:.84rem;color:#526371}
+    .ae-resource-reading-arrow{color:#785019}
+    .ae-resource-reading-list a:hover{color:#785019;text-decoration:underline;text-underline-offset:.2em}
+    .ae-resource-reading a:focus-visible{outline:2px solid #785019;outline-offset:3px}
+    @media(max-width:600px){.ae-resource-reading-head{align-items:flex-start}.ae-resource-reading-list a{grid-template-columns:minmax(0,1fr) auto}.ae-resource-reading-list time{grid-column:1/-1}}
   </style>
 <link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -544,7 +556,6 @@
       <a href="/equipo/">Equipo</a>
       <a href="/recursos/" class="active">Recursos</a>
       <a href="/preguntas-frecuentes/">FAQ</a>
-      <a href="/blog/">Blog</a>
       <a href="/laboratorio/">Laboratorio</a>
 <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta" aria-label="Agendar llamada (abre en nueva ventana)">Agendar llamada →</a>    </div>
     <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
@@ -560,7 +571,6 @@
     <a href="/equipo/">Equipo</a>
     <a href="/recursos/">Recursos</a>
     <a href="/preguntas-frecuentes/">FAQ</a>
-    <a href="/blog/">Blog</a>
     <a href="/laboratorio/">Laboratorio</a>
     <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
   </div>
@@ -655,6 +665,27 @@
       </div>
     </a>
   </div>
+
+  <section id="articulos-y-guias" class="ae-resource-reading" aria-labelledby="articulos-titulo">
+    <div class="ae-resource-reading-head">
+      <div>
+        <h2 id="articulos-titulo">Artículos y guías</h2>
+        <p>Lecturas prácticas para ordenar procesos y aplicar tecnología cuando aporta valor.</p>
+      </div>
+      <a class="ae-resource-archive" href="{{ '/blog/' | relative_url }}">Ver todos los artículos <span aria-hidden="true">→</span></a>
+    </div>
+    {% if site.posts.size > 0 %}
+    <ul class="ae-resource-reading-list">
+      {% for post in site.posts limit:3 %}
+      <li><a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+        <span>{{ post.title | escape }}</span>
+        <span class="ae-resource-reading-arrow" aria-hidden="true">→</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
 
   <div class="cta-strip">
     <div>
