@@ -310,109 +310,98 @@
       margin-bottom: 40px;
     }
 
-    .article-card {
-      background: var(--card);
+    /* Compact editorial cards: the icon identifies the tool, never a separate banner. */
+    #recursos-root .article-card {
+      background: linear-gradient(132deg, #f8f0e2 0%, var(--card) 47%);
       border: 1px solid var(--line);
-      border-radius: var(--r);
-      overflow: hidden;
+      border-top: 2px solid #b0864a;
+      border-radius: 12px;
       box-shadow: var(--shadow);
-      transition: .3s;
       display: flex;
-      flex-direction: column;
-      cursor: pointer;
+      min-width: 0;
       text-decoration: none;
       color: inherit;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
     }
-
-    .article-card:hover {
-      border-color: var(--celeste);
-      transform: translateY(-4px);
+    #recursos-root .article-card:hover {
+      border-color: #b0864a;
+      box-shadow: 0 12px 26px rgba(16, 29, 43, .12);
+      transform: translateY(-2px);
     }
-
-    .article-thumb {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .coming-tag {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.6);
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-
     .article-body {
-      padding: 24px;
+      padding: clamp(18px, 2.2vw, 25px);
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
-
     .article-meta {
       display: flex;
-      gap: 8px;
+      gap: 12px;
       align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 15px;
     }
-
+    .article-icon {
+      flex: 0 0 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: #f0e5d4;
+      color: #76552a;
+      border: 1px solid #dac6a8;
+      border-radius: 9px;
+    }
+    .article-icon svg { width: 23px; height: 23px; }
     .article-sector {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .05em;
+      font-size: 10px;
+      line-height: 1.45;
+      font-weight: 750;
+      letter-spacing: .075em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-bg);
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(46, 74, 90, 0.1);
+      color: #76552a;
     }
-
     .article-title {
       font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 10px;
+      font-size: clamp(19px, 1.8vw, 22px);
+      font-weight: 650;
+      line-height: 1.23;
+      margin: 0 0 9px;
       color: var(--accent);
     }
-
     .article-desc {
       font-size: 14px;
       color: var(--muted);
       line-height: 1.6;
       flex: 1;
-      margin-bottom: 20px;
+      margin: 0 0 16px;
     }
-
     .article-link {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--celeste);
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 41px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--accent);
     }
-
-    .article-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--celeste);
+    .article-arrow {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 50%;
+      background: #f1e7d8;
+      color: #76552a;
+      font-size: 16px;
+      transition: background .2s, color .2s;
+    }
+    .article-card:is(:hover, :focus-visible) .article-arrow {
+      background: var(--accent);
+      color: #fffdfa;
     }
 
     .cta-strip {
@@ -595,62 +584,74 @@
 
   <div class="articles-grid" id="grid">
     <a href="/calculadora-solar/" class="article-card" data-tags="energias herramienta">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">☀️</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Energías Renovables</span></div>
-        <div class="article-title">Calculadora Solar para Instaladoras</div>
-        <div class="article-desc">Estima costes, revisa márgenes y prepara presupuestos solares con más criterio. Herramienta orientativa para instaladoras.</div>
-        <span class="article-link">Abrir calculadora →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="17.5" cy="6.5" r="2.4"/><path d="M17.5 2v1m0 7v1m-4.5-4.5h1m7 0h1M5 11h10l4 8H2l3-8Zm-1.6 4h13.8M8 11l-1.5 8M12 11l1.5 8M8 22h5m-2.5-3v3"/></svg></span>
+          <span class="article-sector">Energías Renovables</span>
+        </div>
+        <h2 class="article-title">Calculadora Solar para Instaladoras</h2>
+        <p class="article-desc">Estima costes, revisa márgenes y prepara presupuestos solares con más criterio. Herramienta orientativa para instaladoras.</p>
+        <span class="article-link">Abrir calculadora <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a href="/alergenos-hosteleria/" class="article-card" data-tags="hosteleria herramienta">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">🍽️</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Hostelería</span></div>
-        <div class="article-title">Control de Alérgenos para Hostelería</div>
-        <div class="article-desc">Organiza ingredientes, recetas y matriz de alérgenos con una estructura más fácil de mantener en el día a día.</div>
-        <span class="article-link">Explorar herramienta →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 3.5c2.4 3.3 4.5 6 4.5 8.6a4.5 4.5 0 1 1-9 0c0-2.6 2.1-5.3 4.5-8.6Zm7-1v6a2 2 0 0 0 4 0v-6m-2 0v19m-9-5v5"/></svg></span>
+          <span class="article-sector">Hostelería</span>
+        </div>
+        <h2 class="article-title">Control de Alérgenos para Hostelería</h2>
+        <p class="article-desc">Organiza ingredientes, recetas y matriz de alérgenos con una estructura más fácil de mantener en el día a día.</p>
+        <span class="article-link">Abrir control de alérgenos <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a href="/presupuesto-obra/" class="article-card" data-tags="herramienta construccion">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">📋</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Construcción · Instaladoras</span></div>
-        <div class="article-title">Presupuesto de Obra Interactivo</div>
-        <div class="article-desc">Calcula materiales, mano de obra, gastos generales y beneficio industrial desde una herramienta web orientativa.</div>
-        <span class="article-link">Explorar herramienta →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/></svg></span>
+          <span class="article-sector">Construcción · Instaladoras</span>
+        </div>
+        <h2 class="article-title">Presupuesto de Obra Interactivo</h2>
+        <p class="article-desc">Calcula materiales, mano de obra, gastos generales y beneficio industrial desde una herramienta web orientativa.</p>
+        <span class="article-link">Calcular un presupuesto <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a href="/checklist-hosteleria/" class="article-card" data-tags="hosteleria herramienta">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">🍽️</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Hostelería</span></div>
-        <div class="article-title">Checklist de Apertura Interactivo</div>
-        <div class="article-desc">Estandariza la apertura diaria en sala y cocina, revisa tareas pendientes y guarda el progreso localmente en el navegador.</div>
-        <span class="article-cta">Usar herramienta →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 11V4h14v16H5v-6m3-5 1.5 1.5L12 8m2 1.5h2M8 15l1.5 1.5L12 14m2 1.5h2M9 2h6v4H9z"/></svg></span>
+          <span class="article-sector">Hostelería</span>
+        </div>
+        <h2 class="article-title">Checklist de Apertura Interactivo</h2>
+        <p class="article-desc">Estandariza la apertura diaria en sala y cocina, revisa tareas pendientes y guarda el progreso localmente en el navegador.</p>
+        <span class="article-link">Abrir lista de apertura <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a href="/certificaciones-renovables/" class="article-card" data-tags="energias herramienta">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">☀️</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Energías Renovables</span></div>
-        <div class="article-title">Control Documental para Proyectos Renovables</div>
-        <div class="article-desc">Checklist orientativo para revisar documentación técnica y administrativa según el tipo de proyecto, municipio y comunidad autónoma.</div>
-        <span class="article-cta">Usar herramienta →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h3m2 1.5 1.5 1.5 3-3"/></svg></span>
+          <span class="article-sector">Energías Renovables</span>
+        </div>
+        <h2 class="article-title">Control Documental para Proyectos Renovables</h2>
+        <p class="article-desc">Checklist orientativo para revisar documentación técnica y administrativa según el tipo de proyecto, municipio y comunidad autónoma.</p>
+        <span class="article-link">Revisar documentación <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a href="/gestion-clinicas/" class="article-card" data-tags="sanitario herramienta">
-      <div class="article-thumb"><span style="font-size:50px" aria-hidden="true">🏥</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-sector">Sector Sanitario</span></div>
-        <div class="article-title">Simulador de Gestión Administrativa para Clínicas</div>
-        <div class="article-desc">Visualiza cómo ordenar citas, expedientes administrativos y revisión documental RGPD sin introducir datos reales.</div>
-        <span class="article-cta">Usar herramienta →</span>
+        <div class="article-meta">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 9h18m-9 3v6m-3-3h6"/></svg></span>
+          <span class="article-sector">Sector Sanitario</span>
+        </div>
+        <h2 class="article-title">Simulador de Gestión Administrativa para Clínicas</h2>
+        <p class="article-desc">Visualiza cómo ordenar citas, expedientes administrativos y revisión documental RGPD sin introducir datos reales.</p>
+        <span class="article-link">Abrir simulador <span class="article-arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
   </div>
