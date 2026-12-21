@@ -19,11 +19,8 @@ on:
   schedule:
     - cron: '0 8 * * *'
 
-# Configura los permisos del GITHUB_TOKEN
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Cada trabajo obtiene únicamente los permisos que necesita.
+permissions: {}
 
 # Permite solo un despliegue simultáneo
 concurrency:
@@ -33,31 +30,37 @@ concurrency:
 jobs:
   # Trabajo de construcción
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-24.04
     env:
       TZ: Europe/Madrid       
       PAGES_REPO_NWO: alauriela/alonsoespinosa-web 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: '3.1'
           bundler-cache: true
           cache-version: 0
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
 
   # Trabajo de despliegue
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -66,4 +69,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
