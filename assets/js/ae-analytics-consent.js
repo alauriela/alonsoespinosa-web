@@ -69,15 +69,18 @@
     applyChoice();
   }
 
-  function openSettings(invoker) {
+  function openSettings(invoker, modal) {
     var existing = document.getElementById('cookie-banner');
-    if (existing && existing.open) return;
+    if (existing && existing.tagName === 'DIALOG' && existing.open) return;
     if (existing) existing.remove();
-    var panel = document.createElement('dialog');
+    var panel = document.createElement(modal ? 'dialog' : 'section');
     panel.id = 'cookie-banner';
     panel.setAttribute('aria-labelledby', 'ae-cookie-title');
     panel.setAttribute('aria-describedby', 'ae-cookie-desc');
-    panel.style.cssText = 'box-sizing:border-box;position:fixed;inset:auto 0 16px;margin:0 auto;width:calc(100% - 32px);max-width:620px;max-height:calc(100vh - 32px);overflow:auto;border:1px solid #d6cbb7;border-radius:16px;background:#fffdf8;color:#182330;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);font:inherit;';
+    panel.style.cssText = 'box-sizing:border-box;width:calc(100% - 32px);max-width:620px;border:1px solid #d6cbb7;border-radius:16px;background:#fffdf8;color:#182330;padding:20px;font:inherit;';
+    panel.style.cssText += modal
+      ? 'position:fixed;inset:auto 0 16px;margin:0 auto;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.2);'
+      : 'position:relative;margin:16px auto;';
     panel.innerHTML =
       '<h2 id="ae-cookie-title" style="font:inherit;font-weight:700;margin:0 0 8px">Configurar cookies</h2>' +
       '<p id="ae-cookie-desc" style="margin:0 0 12px;font-size:14px;line-height:1.55">Solo cargamos Google Analytics si lo aceptas. Puedes usar toda la web sin analítica y cambiar tu elección en el pie de página.</p>' +
@@ -94,20 +97,35 @@
       status.textContent = saved.choice === 'accepted' ? 'Estado actual: analítica permitida.' : 'Estado actual: analítica desactivada.';
       status.hidden = false;
     }
+    function dismiss() {
+      if (modal) {
+        panel.close();
+      } else {
+        panel.remove();
+      }
+    }
+
     panel.querySelectorAll('#reject-analytics,#accept-analytics').forEach(function (button) {
       button.style.cssText = 'background:#263947;color:#fff;border:1px solid #263947;border-radius:999px;padding:9px 14px;min-height:44px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
       button.addEventListener('click', function () {
         choose(button.id === 'accept-analytics' ? 'accepted' : 'rejected');
-        panel.close();
+        dismiss();
       });
     });
-    panel.querySelector('[data-close]').addEventListener('click', function () { panel.close(); });
-    panel.addEventListener('close', function () {
-      panel.remove();
-      if (invoker && !document.getElementById('cookie-banner')) invoker.focus();
-    });
-    document.body.appendChild(panel);
-    panel.showModal();
+    panel.querySelector('[data-close]').addEventListener('click', dismiss);
+    if (modal) {
+      panel.addEventListener('close', function () {
+        panel.remove();
+        if (invoker && !document.getElementById('cookie-banner')) invoker.focus();
+      });
+      document.body.appendChild(panel);
+      panel.showModal();
+    } else {
+      // The first notice must not cover the page or make its navigation inert.
+      var nav = document.querySelector('body > nav');
+      if (nav) nav.after(panel);
+      else document.body.prepend(panel);
+    }
   }
 
   document.addEventListener('click', function (event) {
@@ -115,7 +133,7 @@
     if (!el) return;
     if (el.hasAttribute('data-ae-cookie-settings') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      openSettings(el);
+      openSettings(el, true);
       return;
     }
     var saved = readChoice();
@@ -138,6 +156,7 @@
     // Migrate old rejections, but do not assume past acceptances cover the new flow.
     if (readChoice() && !readChoice().expires) choose('rejected');
     applyChoice();
-    if (location.hash === '#configurar-cookies' || !readChoice()) openSettings(null);
+    if (location.hash === '#configurar-cookies') openSettings(null, true);
+    else if (!readChoice()) openSettings(null, false);
   });
 })();
