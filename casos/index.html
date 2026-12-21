@@ -57,6 +57,16 @@
     section{margin-bottom:72px}.section-header{margin-bottom:36px}.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);margin-bottom:10px}h2{font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin-bottom:10px;color:var(--accent)}.section-lead{font-size:16px;color:var(--muted);max-width:620px;line-height:1.6}.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.case-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}.case-sector{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.case-quote{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;color:var(--text);border-left:2px solid var(--celeste);padding-left:12px}.case-divider{border:none;border-top:1px solid var(--line)}.case-result-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}.case-result{font-size:13.5px;color:var(--muted);line-height:1.55}.case-horizon{font-size:12px;color:var(--muted);margin-top:4px}.notice{background:var(--warm);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);color:var(--muted);font-size:14px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
     footer{border-top:1px solid var(--line);padding:28px 0;margin-top:24px}.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.footer-brand{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--accent)}.footer-sub{font-size:12px;color:var(--muted);margin-top:4px}.footer-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.footer-links a{font-size:12.5px;color:var(--muted)}.footer-links a:hover{color:var(--accent)}.footer-bottom{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}.v-tag{display:inline-flex;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-bg);border:1px solid rgba(46,74,90,.12);padding:3px 10px;border-radius:999px;margin-bottom:14px}
     @media(max-width:900px){.cases-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.hero{padding:52px 0 44px}.cases-grid{grid-template-columns:1fr}.footer-inner{flex-direction:column;align-items:flex-start}.footer-bottom{flex-direction:column;gap:4px}}
+    .ae-diag-sample{margin-top:24px;padding:clamp(18px,4vw,36px);border:1px solid #d5c6ae;border-top:2px solid #ac8b54;border-radius:16px;background:#fffdf8;color:#27323b}
+  .ae-diag-sample h3{margin:0 0 8px;color:#27323b;font:600 clamp(22px,3vw,30px)/1.2 var(--serif,Georgia,serif)}
+  .ae-diag-sample .sample-kicker{display:block;color:#70572e;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .ae-diag-sample ol{padding-left:1.4em;margin:12px 0}
+  .ae-diag-sample li{padding-left:4px;margin:6px 0}
+  .ae-diag-sample dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .ae-diag-sample dl div{border:1px solid #e1d8c8;border-radius:10px;padding:12px;background:#f8f4ec}
+  .ae-diag-sample dt{font-weight:700}
+  .ae-diag-sample dd{margin:3px 0 0}
+  @media(max-width:540px){.ae-diag-sample dl{grid-template-columns:1fr}}
   </style>
 <link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -121,6 +131,23 @@
       <p><strong>Cómo mediríamos:</strong> cuántos cambios llegan a oficina sin responsable o sin aprobación y cuánto tardan en reflejarse en el presupuesto.</p>
       <p><strong>Qué entregamos en el diagnóstico:</strong> un mapa del recorrido, el punto de bloqueo y una propuesta de mejora priorizada. No intervenimos en decisiones técnicas de la obra.</p>
     </div>
+    <article id="muestra-diagnostico" class="ae-diag-sample" aria-labelledby="muestra-titulo">
+      <span class="sample-kicker">Muestra de entregable · Datos ficticios</span>
+      <h3 id="muestra-titulo">Ficha de diagnóstico: un cambio de material</h3>
+      <p><strong>Punto de bloqueo:</strong> el aviso llega por mensajería, pero no queda constancia de quién aprueba el cambio. Oficina mantiene el presupuesto anterior.</p>
+      <ol aria-label="Recorrido propuesto">
+        <li><strong>Campo solicita:</strong> registra el cambio y su motivo en la ficha de la obra.</li>
+        <li><strong>Responsable de obra decide:</strong> deja constancia de la aprobación o devuelve la solicitud.</li>
+        <li><strong>Oficina actualiza:</strong> revisa el impacto y enlaza la nueva versión del presupuesto cuando esté lista.</li>
+      </ol>
+      <dl aria-label="Ejemplo de registro">
+        <div><dt>Solicitud CO-07</dt><dd>Cambiar la bandeja portacables prevista porque no cabe en el paso de obra.</dd></div>
+        <div><dt>Aprobación</dt><dd>Responsable de obra. Estado: pendiente de revisión.</dd></div>
+        <div><dt>Presupuesto vigente</dt><dd>Versión 03. No se sustituye hasta que oficina registre y enlace la versión aprobada.</dd></div>
+        <div><dt>Primera prueba</dt><dd>Usar la ficha en una obra y revisar cuántas solicitudes llegan sin responsable y cuánto tardan en reflejarse.</dd></div>
+      </dl>
+      <p>La ficha ilustra el tipo de entrega. No describe un cliente, un resultado real ni una recomendación técnica de obra.</p>
+    </article>
   </section>
 
   <section id="casos">

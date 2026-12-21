@@ -1,97 +1,143 @@
 (function () {
+  'use strict';
+
   var GA_ID = 'G-JDTCDRWJB4';
+  var DISABLE_KEY = 'ga-disable-' + GA_ID;
   var STORAGE_KEY = 'ae_cookie_analytics';
+  var YEAR_SECONDS = 365 * 24 * 60 * 60;
+  var memory = null;
+  var expiryTimer;
+  var analyticsLoaded = false;
+  window[DISABLE_KEY] = true;
 
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () {
-    window.dataLayer.push(arguments);
-  };
+  function readChoice() {
+    var saved = memory;
+    if (!saved) {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === 'rejected') return { choice: 'rejected' };
+        saved = JSON.parse(raw);
+      } catch (error) {
+        // No analytics if storage is disabled and no choice was made in this tab.
+      }
+    }
+    return saved && saved.expires > Date.now() ? saved : null;
+  }
 
-  function cargarGoogleAnalytics() {
-    if (window.gaCargado) return;
-    window.gaCargado = true;
+  function deleteAnalyticsCookies() {
+    var host = location.hostname;
+    var domains = ['', host, host.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (entry) {
+      var name = entry.split('=')[0].trim();
+      if (!/^_ga(?:_[A-Za-z0-9_]+)?$/.test(name)) return;
+      domains.forEach(function (domain) {
+        document.cookie = name + '=; Max-Age=0; Path=/' + (domain ? '; Domain=' + domain : '');
+      });
+    });
+  }
 
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(script);
-
+  function applyChoice() {
+    clearTimeout(expiryTimer);
+    var saved = readChoice();
+    var allowed = saved && saved.choice === 'accepted';
+    window[DISABLE_KEY] = !allowed;
+    if (!allowed) {
+      deleteAnalyticsCookies();
+      return;
+    }
+    expiryTimer = setTimeout(applyChoice, Math.min(saved.expires - Date.now() + 1, 2147483647));
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, {
-      anonymize_ip: true
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: YEAR_SECONDS,
+      cookie_update: false
     });
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
   }
 
-  function crearBannerCookies() {
-    if (document.getElementById('cookie-banner')) return;
-
-    var banner = document.createElement('div');
-    banner.id = 'cookie-banner';
-    banner.style.position = 'fixed';
-    banner.style.left = '20px';
-    banner.style.right = '20px';
-    banner.style.bottom = '20px';
-    banner.style.zIndex = '9999';
-    banner.style.background = '#ffffff';
-    banner.style.border = '1px solid #dfe6e9';
-    banner.style.borderRadius = '16px';
-    banner.style.padding = '18px';
-    banner.style.boxShadow = '0 10px 30px rgba(0,0,0,.12)';
-    banner.style.maxWidth = '720px';
-    banner.style.margin = 'auto';
-
-    banner.innerHTML =
-      '<p style="margin:0 0 12px;color:#1a1a1a;font-size:14px;line-height:1.5;">' +
-      'Utilizamos cookies técnicas necesarias y, solo si nos das permiso, cookies analíticas para conocer el uso de la web y mejorar nuestros contenidos.' +
-      '</p>' +
-      '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-      '<button id="accept-analytics" type="button" style="background:#2E4A5A;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">Aceptar analíticas</button>' +
-      '<button id="reject-analytics" type="button" style="background:#eef3fd;color:#2E4A5A;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;">Rechazar</button>' +
-      '<a href="/cookies/" style="color:#2E4A5A;font-weight:700;padding:10px 0;text-decoration:none;">Más información</a>' +
-      '</div>';
-
-    document.body.appendChild(banner);
-
-    document.getElementById('accept-analytics').addEventListener('click', function () {
-      localStorage.setItem(STORAGE_KEY, 'accepted');
-      banner.remove();
-      cargarGoogleAnalytics();
-    });
-
-    document.getElementById('reject-analytics').addEventListener('click', function () {
-      localStorage.setItem(STORAGE_KEY, 'rejected');
-      banner.remove();
-    });
+  function choose(choice) {
+    memory = { choice: choice, expires: Date.now() + YEAR_SECONDS * 1000 };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memory)); } catch (error) { /* session only */ }
+    applyChoice();
   }
 
-  // A click is not a reservation. Report only anonymous navigation after consent.
+  function openSettings(invoker) {
+    var existing = document.getElementById('cookie-banner');
+    if (existing && existing.open) return;
+    if (existing) existing.remove();
+    var panel = document.createElement('dialog');
+    panel.id = 'cookie-banner';
+    panel.setAttribute('aria-labelledby', 'ae-cookie-title');
+    panel.setAttribute('aria-describedby', 'ae-cookie-desc');
+    panel.style.cssText = 'box-sizing:border-box;position:fixed;inset:auto 0 16px;margin:0 auto;width:calc(100% - 32px);max-width:620px;max-height:calc(100vh - 32px);overflow:auto;border:1px solid #d6cbb7;border-radius:16px;background:#fffdf8;color:#182330;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);font:inherit;';
+    panel.innerHTML =
+      '<h2 id="ae-cookie-title" style="font:inherit;font-weight:700;margin:0 0 8px">Configurar cookies</h2>' +
+      '<p id="ae-cookie-desc" style="margin:0 0 12px;font-size:14px;line-height:1.55">Solo cargamos Google Analytics si lo aceptas. Puedes usar toda la web sin analítica y cambiar tu elección en el pie de página.</p>' +
+      '<p data-status style="margin:0 0 12px;font-size:14px" hidden></p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button id="reject-analytics" type="button">Rechazar analíticas</button>' +
+      '<button id="accept-analytics" type="button">Aceptar analíticas</button>' +
+      '</div><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px">' +
+      '<a href="/cookies/" style="text-decoration:underline;font-size:14px">Política de cookies</a>' +
+      '<button type="button" data-close style="background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;font:inherit;font-size:14px">Cerrar sin cambiar</button></div>';
+    var saved = readChoice();
+    if (saved) {
+      var status = panel.querySelector('[data-status]');
+      status.textContent = saved.choice === 'accepted' ? 'Estado actual: analítica permitida.' : 'Estado actual: analítica desactivada.';
+      status.hidden = false;
+    }
+    panel.querySelectorAll('#reject-analytics,#accept-analytics').forEach(function (button) {
+      button.style.cssText = 'background:#263947;color:#fff;border:1px solid #263947;border-radius:999px;padding:9px 14px;min-height:44px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;';
+      button.addEventListener('click', function () {
+        choose(button.id === 'accept-analytics' ? 'accepted' : 'rejected');
+        panel.close();
+      });
+    });
+    panel.querySelector('[data-close]').addEventListener('click', function () { panel.close(); });
+    panel.addEventListener('close', function () {
+      panel.remove();
+      if (invoker && !document.getElementById('cookie-banner')) invoker.focus();
+    });
+    document.body.appendChild(panel);
+    panel.showModal();
+  }
+
   document.addEventListener('click', function (event) {
     var el = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!el || !window.gaCargado) return;
-    try {
-      if (localStorage.getItem(STORAGE_KEY) !== 'accepted') return;
-      var destination = new URL(el.href, location.href);
-      if (destination.protocol === 'https:' && destination.hostname === 'cal.eu' &&
-          destination.pathname.indexOf('/alonso-espinosa/') === 0) {
-        window.gtag('event', 'agendar_llamada', { tipo: 'click_salida_cal' });
-      }
-    } catch (error) {
-      // Never interrupt the link if analytics or local storage is unavailable.
+    if (!el) return;
+    if (el.hasAttribute('data-ae-cookie-settings') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      openSettings(el);
+      return;
+    }
+    var saved = readChoice();
+    if (!analyticsLoaded || !saved || saved.choice !== 'accepted') return;
+    var destination = new URL(el.href, location.href);
+    if (destination.protocol === 'https:' && destination.hostname === 'cal.eu' &&
+        destination.pathname.indexOf('/alonso-espinosa/') === 0) {
+      window.gtag('event', 'agendar_llamada', { tipo: 'click_salida_cal' });
+    }
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      memory = null;
+      applyChoice();
     }
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    var consent = localStorage.getItem(STORAGE_KEY);
-
-    if (consent === 'accepted') {
-      cargarGoogleAnalytics();
-      return;
-    }
-
-    if (consent === 'rejected') {
-      return;
-    }
-
-    crearBannerCookies();
+    // Migrate old rejections, but do not assume past acceptances cover the new flow.
+    if (readChoice() && !readChoice().expires) choose('rejected');
+    applyChoice();
+    if (location.hash === '#configurar-cookies' || !readChoice()) openSettings(null);
   });
 })();

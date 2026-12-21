@@ -908,11 +908,13 @@
           No introduzcas datos personales reales ni información sensible. Usa referencias ficticias para probar la demostración.
         </p>
 
+        <noscript><p>Activa JavaScript para usar esta simulación local.</p></noscript>
         <form id="bookingForm">
+          <fieldset id="bookingFields" disabled aria-label="Datos ficticios de la reserva" style="border:0;padding:0;margin:0;min-inline-size:0">
           <div class="booking-grid">
             <div class="form-group">
               <label for="nombre">Referencia de reserva</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej: Reserva prueba 01" required>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: Reserva prueba 01" maxlength="80" required>
             </div>
             <div class="form-group">
               <label for="fecha">Fecha de Reserva</label>
@@ -954,6 +956,7 @@
     Esta herramienta es una demostración operativa. No envía datos ni conecta con sistemas externos.
   </p>
 </div>
+          </fieldset>
         </form>
 
         <div class="booking-confirm" id="bookingConfirm">
@@ -1017,15 +1020,16 @@
     const hora = formData.get('hora');
     const comensales = formData.get('comensales');
 
-    const data = { nombre, fecha, hora, comensales, alergenos };
+    try {
+      mostrarConfirmacion(nombre, fecha, hora, comensales, alergenos);
+      this.reset();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Generar simulación';
+    }
+  });
 
-    mostrarConfirmacion(nombre, fecha, hora, comensales, alergenos);
-this.reset();
-
-btn.disabled = false;
-btn.textContent = 'Generar simulación';
-
-});
+  document.getElementById('bookingFields').disabled = false;
 
   function mostrarConfirmacion(nombre, fecha, hora, comensales, alergenos) {
     const confirm = document.getElementById('bookingConfirm');
@@ -1034,35 +1038,29 @@ btn.textContent = 'Generar simulación';
     const fechaObj = new Date(fecha + 'T00:00:00');
     const fechaLegible = fechaObj.toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 
-    let html = `
-      <div class="confirm-item">
-        <div class="confirm-item-label">Referencia</div>
-        <div class="confirm-item-value">${nombre}</div>
-      </div>
-      <div class="confirm-item">
-        <div class="confirm-item-label">Comensales</div>
-        <div class="confirm-item-value">${comensales} persona${comensales > 1 ? 's' : ''}</div>
-      </div>
-      <div class="confirm-item">
-        <div class="confirm-item-label">Fecha</div>
-        <div class="confirm-item-value">${fechaLegible}</div>
-      </div>
-      <div class="confirm-item">
-        <div class="confirm-item-label">Hora</div>
-        <div class="confirm-item-value">${hora}</div>
-      </div>
-    `;
-
-    if (hayAlergenos) {
-      html += `
-        <div class="confirm-alergenos">
-          <div class="confirm-item-label">⚠️ Alérgenos declarados</div>
-          <div class="confirm-item-value">${alergenos.join(' · ')}</div>
-        </div>
-      `;
+    function detalle(etiqueta, valor, clase = 'confirm-item') {
+      const item = document.createElement('div');
+      item.className = clase;
+      const label = document.createElement('div');
+      label.className = 'confirm-item-label';
+      label.textContent = etiqueta;
+      const value = document.createElement('div');
+      value.className = 'confirm-item-value';
+      value.textContent = valor;
+      item.append(label, value);
+      return item;
     }
 
-    document.getElementById('confirmData').innerHTML = html;
+    const detalles = [
+      detalle('Referencia', nombre),
+      detalle('Comensales', comensales + (comensales > 1 ? ' personas' : ' persona')),
+      detalle('Fecha', fechaLegible),
+      detalle('Hora', hora)
+    ];
+    if (hayAlergenos) {
+      detalles.push(detalle('⚠️ Alérgenos declarados', alergenos.join(' · '), 'confirm-alergenos'));
+    }
+    document.getElementById('confirmData').replaceChildren(...detalles);
 
     const badge = document.getElementById('confirmBadge');
     if (hayAlergenos) {
