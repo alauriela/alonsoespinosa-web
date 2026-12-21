@@ -274,12 +274,13 @@
         }
 
   </style>
+<link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
 </head>
-<body>
+<body class="ae-refresh">
   
   <nav>
     <a href="/" class="brand" aria-label="Alonso & Espinosa - Volver al inicio">
-      <img src="/og-image-impactful.png" alt="" class="brand-logo" aria-hidden="true">
+      <span class="brand-logo" aria-hidden="true"></span>
        <span>Alonso &amp; Espinosa</span>
   </a>
       
@@ -319,7 +320,7 @@
     
 <div class='wrap' style='padding-top:40px;'>
     <div class="contact-card">
-      <h2>Cuéntanos tu situación.</h2>
+      <h1 style="font:inherit;font-family:var(--serif,Georgia,serif);font-size:clamp(28px,5vw,42px);line-height:1.12;font-weight:650;margin-bottom:.7rem;">Cuéntanos tu situación.</h1>
       <p>En 24 horas te decimos si podemos ayudarte y cómo. Sin presentaciones de ventas, sin compromiso. Solo una conversación útil.</p>
       <div class="contact-actions">
         <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-white">📅 Agendar llamada de {{ site.booking.minutes }} min →</a>
@@ -331,45 +332,7 @@
   </section>
 
 </div>
-<footer>
-  <div class="wrap">
-    
-      <div class="footer-tools" style="margin: 32px 0; padding: 24px; background: var(--accent-bg); border-radius: 16px; border: 1px solid var(--line);">
-        <h4 style="font-family:var(--serif); font-size:16px; color:var(--accent); margin-bottom:12px;">Herramientas destacadas:</h4>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="/checklist-hosteleria/" class="v-tag" style="margin:0;">Checklist Hostelería</a>
-          <a href="/laboratorio/diagnostico/" class="v-tag" style="margin:0;">Diagnóstico Operativo</a>
-          <a href="/recursos/" class="v-tag" style="margin:0;">Biblioteca de Recursos</a>
-        </div>
-      </div>
-
-      <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Alonso & Espinosa · Consultoría Operativa</div>
-        <div class="footer-sub">Orden y estructura antes de automatizar</div>
-      </div>
-      
-      <div class="footer-links">
-        <a href="mailto:operaciones.alonsoespinosa@outlook.com">Email</a>
-        <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
-        <a href="https://www.linkedin.com/company/111632856/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://www.facebook.com/profile.php?id=61588496878782" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="/#verticales">Sectores</a>
-        <a href="/#casos">Ejemplos</a>
-        <a href="/#metodologia">Metodología</a>
-        <a href="/#equipo">Equipo</a>
-        <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
-        <a href="/cookies/">Cookies</a>
-        <a href="/privacidad/">Privacidad</a>
-      </div>
-
-    </div>
-    <div class="footer-bottom">
-      <span>España</span>
-      <span>© <span id="yr"></span> Alonso & Espinosa · Responsabilidad · Autoría · Decisión</span>
-    </div>
-  </div>
-</footer>
+{% include ae-footer.html %}
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();

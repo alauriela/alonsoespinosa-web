@@ -452,8 +452,10 @@
       #inicio .hero-actions .btn { min-height:44px; font-size:14px; justify-content:center; text-align:center; }
     }
   </style>
+<link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
 </head>
-<body>
+<body class="ae-refresh ae-home">
+<a class="ae-skip" href="#contenido">Saltar al contenido</a>
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
@@ -517,7 +519,7 @@
   </div>
 </div>
 
-<div class="wrap">
+<main id="contenido" class="wrap ae-main">
 
   <section id="inicio" class="hero">
     <div class="hero-grid">
@@ -593,7 +595,7 @@
     <div>
       <h3>¿No sabes por dónde empezar?</h3>
       <p>Empieza con el Laboratorio de Diagnóstico Operativo.</p>
-      <p>6 evaluaciones breves · Resultado inmediato · Sin registro · 2–3 min cada una</p>
+      <p>Seis autodiagnósticos gratuitos · Sin registro · 2–3 min por evaluación</p>
     </div>
   </div>
 
@@ -909,7 +911,7 @@
       <div>
         <div class="eyebrow" style="margin-bottom:10px">Laboratorio de diagnóstico</div>
         <div class="lab-title">Detecta dónde está el desorden</div>
-        <p class="lab-desc">Seis evaluaciones breves y gratuitas para identificar desorden operativo, dependencia del fundador, madurez digital insuficiente y falta de control del negocio.</p>
+        <p class="lab-desc">Seis autodiagnósticos gratuitos para detectar señales de desorden operativo. El resultado es orientativo; no sustituye un diagnóstico profesional.</p>
         <div class="hero-actions" style="margin-bottom:16px">
 
                     <a href="/laboratorio/" class="btn btn-primary">Abrir laboratorio</a>
@@ -1011,42 +1013,10 @@
           <a href="/laboratorio/" class="btn">Ver Laboratorio</a>
         </div>
       </div>
-    </div>
+    </main>
   </section>
 
-<footer>
-  <div class="wrap">
-    
-      <div class="footer-tools" style="margin: 32px 0; padding: 24px; background: var(--accent-bg); border-radius: 16px; border: 1px solid var(--line);">
-        <h4 style="font-family:var(--serif); font-size:16px; color:var(--accent); margin-bottom:12px;">Herramientas destacadas:</h4>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="/checklist-hosteleria/" class="v-tag" style="margin:0;">Checklist Hostelería</a>
-          <a href="/laboratorio/diagnostico/" class="v-tag" style="margin:0;">Diagnóstico Operativo</a>
-          <a href="/recursos/" class="v-tag" style="margin:0;">Biblioteca de Recursos</a>
-        </div>
-      </div>
-
-      <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Alonso & Espinosa · Consultoría Operativa</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Orden y estructura antes de automatizar</div>
-      </div>
-      <div class="footer-links">
-        <a href="mailto:operaciones.alonsoespinosa@outlook.com">Email</a>
-        <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer">Agendar llamada</a>
-        <a href="https://www.linkedin.com/company/111632856/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://www.facebook.com/profile.php?id=61588496878782" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
-        <a href="/cookies/">Cookies</a>
-        <a href="/privacidad/">Privacidad</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>España</span>
-      <span>© <span id="yr"></span> Alonso & Espinosa · Responsabilidad · Autoría · Decisión</span>
-    </div>
-  </div>
-</footer>
+{% include ae-footer.html %}
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();

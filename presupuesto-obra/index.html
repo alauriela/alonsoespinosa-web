@@ -120,8 +120,9 @@
 
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
 </head>
-<body>
+<body class="ae-refresh">
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
@@ -135,7 +136,7 @@
       <a href="/" class="logo" aria-label="Alonso & Espinosa - Volver al inicio">
         <img src="/og-image-impactful.png" alt="Alonso & Espinosa">
         <span>Alonso & Espinosa</span>
-      </a>
+      </a>{% include ae-mobile-menu.html %}
       <div class="nav-links">
         <a href="/#verticales">Sectores</a>
         <a href="/#casos">Ejemplos</a>
@@ -328,27 +329,7 @@
     </div>
   </div>
 
-  <footer>
-    <div class="wrap">
-      <div class="footer-inner">
-        <div class="footer-brand">Alonso & Espinosa · Consultoría Operativa</div>
-        <div class="footer-links">
-          <a href="/#verticales">Sectores</a>
-          <a href="/#casos">Ejemplos</a>
-          <a href="/#metodologia">Metodología</a>
-          <a href="/#equipo">Equipo</a>
-          <a href="/recursos/">Recursos</a>
-          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
-          <a href="/cookies/">Cookies</a>
-          <a href="/privacidad/">Privacidad</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>© 2026 Alonso & Espinosa. Todos los derechos reservados.</div>
-        <div>Consultoría Operativa e IA aplicada solo cuando aporta valor real.</div>
-      </div>
-    </div>
-  </footer>
+  {% include ae-footer.html %}
 
 <script>
   const materialsBody = document.getElementById('materialsBody');
