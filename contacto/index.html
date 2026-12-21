@@ -45,7 +45,6 @@
   <meta property="og:description" content="¿Hablamos? Reserva una llamada exploratoria gratuita de {{ site.booking.minutes }} minutos para conocer el problema y valorar si un diagnóstico tiene sentido."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://www.alonsoespinosa.com/"/>
-  <meta property="og:image" content="https://www.alonsoespinosa.com/og-image-impactful.png"/>
   <meta name="twitter:card" content="summary"/>
   
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -277,6 +276,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+{% include ae-social.html %}
 </head>
 <body class="ae-refresh">
   
@@ -293,17 +293,16 @@
     </button>
     
       <div class="nav-links">
-        <a href="/#verticales">Sectores</a>
-        <a href="/#casos">Ejemplos</a>
-        <a href="/#metodologia">Metodología</a>
-        <a href="/#equipo">Equipo</a>
+        <a href="/sectores/">Sectores</a>
+        <a href="/casos/">Ejemplos</a>
+        <a href="/metodologia/">Metodología</a>
+        <a href="/equipo/">Equipo</a>
         <a href="/recursos/">Recursos</a>
         <a href="/preguntas-frecuentes/">FAQ</a>
         <a href="/blog/">Blog</a>
         <a href="/laboratorio/">Laboratorio</a>
         <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a>
       </div>
-    </div>
   </nav>
 
   <div class="nav-mobile" id="navMobile">
@@ -320,20 +319,18 @@
     
 
     
-<div class='wrap' style='padding-top:40px;'>
+<main id="contenido" class="wrap ae-main" style="padding-top:40px;">
     <div class="contact-card">
       <h1 style="font:inherit;font-family:var(--serif,Georgia,serif);font-size:clamp(28px,5vw,42px);line-height:1.12;font-weight:650;margin-bottom:.7rem;">Cuéntanos tu situación.</h1>
-      <p>En 24 horas te decimos si podemos ayudarte y cómo. Sin presentaciones de ventas, sin compromiso. Solo una conversación útil.</p>
+      <p>En una primera conversación vemos qué se atasca, si podemos ayudarte y cuál sería el siguiente paso. No necesitas preparar documentación para la llamada.</p>
       <div class="contact-actions">
         <a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-white">📅 Agendar llamada de {{ site.booking.minutes }} min →</a>
-        <a href="/laboratorio/" class="btn btn-ghost-white">Probar el laboratorio primero</a>
+        <a href="/laboratorio/" class="btn btn-ghost-white">Ir a los autodiagnósticos gratuitos</a>
       </div>
-      <p class="contact-email">operaciones.alonsoespinosa@outlook.com · No enviéis información sensible por email.</p>
+      <p class="contact-email"><a href="mailto:operaciones.alonsoespinosa@outlook.com" style="color:inherit;text-decoration:underline">operaciones.alonsoespinosa@outlook.com</a> · No envíes información sensible.</p>
       <p style="margin-top:20px; font-size:13px; opacity:0.8;">🌐 Trabajamos contigo desde cualquier lugar · Consultoría 100% remota</p>
     </div>
-  </section>
-
-</div>
+</main>
 {% include ae-footer.html %}
 
 <script>

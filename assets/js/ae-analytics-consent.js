@@ -64,6 +64,22 @@
     });
   }
 
+  // A click is not a reservation. Report only anonymous navigation after consent.
+  document.addEventListener('click', function (event) {
+    var el = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!el || !window.gaCargado) return;
+    try {
+      if (localStorage.getItem(STORAGE_KEY) !== 'accepted') return;
+      var destination = new URL(el.href, location.href);
+      if (destination.protocol === 'https:' && destination.hostname === 'cal.eu' &&
+          destination.pathname.indexOf('/alonso-espinosa/') === 0) {
+        window.gtag('event', 'agendar_llamada', { tipo: 'click_salida_cal' });
+      }
+    } catch (error) {
+      // Never interrupt the link if analytics or local storage is unavailable.
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     var consent = localStorage.getItem(STORAGE_KEY);
 

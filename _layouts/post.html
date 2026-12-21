@@ -12,9 +12,7 @@
   <meta property="og:description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.alonsoespinosa.com{{ page.url }}">
-  <meta property="og:image" content="https://www.alonsoespinosa.com/og-image-impactful.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.alonsoespinosa.com/og-image-impactful.png">
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#f4f7f9;--card:#fff;--text:#1a1a1a;--muted:#65737a;--line:#dfe6e9;--accent:#2e4a5a;--accent2:#3e6b7b;--celeste:#5ad1e5;--accent-bg:#eef5f7;--sans:'DM Sans',system-ui,sans-serif;--serif:'Lora',Georgia,serif;--max:1060px;--shadow:0 12px 34px rgba(46,74,90,.1)}
@@ -29,15 +27,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+{% include ae-social.html %}
 </head>
 <body class="ae-refresh">
 <nav aria-label="Menú principal">
   <div class="nav-inner">
     <a href="{{ site.baseurl }}/" class="brand" aria-label="Alonso & Espinosa - Volver al inicio"><span class="brand-logo" aria-hidden="true"></span><span>Alonso &amp; Espinosa</span></a>
-    <div class="nav-links"><a href="{{ site.baseurl }}/#verticales">Sectores</a><a href="{{ site.baseurl }}/#casos">Ejemplos</a><a href="{{ site.baseurl }}/#metodologia">Metodología</a><a href="{{ site.baseurl }}/#equipo">Equipo</a><a href="{{ site.baseurl }}/recursos/">Recursos</a><a href="{{ site.baseurl }}/preguntas-frecuentes/">FAQ</a><a href="{{ site.baseurl }}/blog/">Blog</a><a href="{{ site.baseurl }}/laboratorio/">Laboratorio</a><a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a></div>
+    <div class="nav-links"><a href="/sectores/">Sectores</a><a href="/casos/">Ejemplos</a><a href="/metodologia/">Metodología</a><a href="/equipo/">Equipo</a><a href="{{ site.baseurl }}/recursos/">Recursos</a><a href="{{ site.baseurl }}/preguntas-frecuentes/">FAQ</a><a href="{{ site.baseurl }}/blog/">Blog</a><a href="{{ site.baseurl }}/laboratorio/">Laboratorio</a><a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a></div>
     <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <div class="nav-mobile" id="navMobile"><a href="{{ site.baseurl }}/#verticales">Sectores</a><a href="{{ site.baseurl }}/#casos">Ejemplos</a><a href="{{ site.baseurl }}/#metodologia">Metodología</a><a href="{{ site.baseurl }}/#equipo">Equipo</a><a href="{{ site.baseurl }}/recursos/">Recursos</a><a href="{{ site.baseurl }}/preguntas-frecuentes/">FAQ</a><a href="{{ site.baseurl }}/blog/">Blog</a><a href="{{ site.baseurl }}/laboratorio/">Laboratorio</a><a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a></div>
+  <div class="nav-mobile" id="navMobile"><a href="/sectores/">Sectores</a><a href="/casos/">Ejemplos</a><a href="/metodologia/">Metodología</a><a href="/equipo/">Equipo</a><a href="{{ site.baseurl }}/recursos/">Recursos</a><a href="{{ site.baseurl }}/preguntas-frecuentes/">FAQ</a><a href="{{ site.baseurl }}/blog/">Blog</a><a href="{{ site.baseurl }}/laboratorio/">Laboratorio</a><a href="{{ site.booking.url }}" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar llamada →</a></div>
 </nav>
 <article class="post-container"><div class="post-card"><header class="post-header"><div class="post-category">Blog · Alonso &amp; Espinosa</div><h1>{{ page.title }}</h1><div class="post-meta"><span>📅 {{ page.date | date: "%d/%m/%Y" }}</span><span>✍️ Alonso &amp; Espinosa</span><span>⏱️ Lectura: {{ page.content | number_of_words | divided_by: 200 | at_least: 1 }} min</span></div></header><div class="post-content">{{ content }}</div><div class="post-footer"><a href="{{ site.baseurl }}/blog/" class="back-link">← Volver al blog</a></div></div></article>
 {% include ae-footer.html %}
