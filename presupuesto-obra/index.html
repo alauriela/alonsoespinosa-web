@@ -119,13 +119,14 @@
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
+<link rel="stylesheet" href="/assets/css/ae-tools.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 {% include ae-social.html %}
 </head>
-<body class="ae-refresh">
+<body class="ae-refresh ae-tool-page">
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
@@ -156,6 +157,7 @@
 
   <header class="calculator-header">
     <div class="wrap">
+      <div class="ae-tool-identity"><span class="ae-tool-sector"><span class="ae-tool-sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/></svg></span>Construcción e instaladoras</span><a class="ae-tool-back" href="/recursos/"><span aria-hidden="true">←</span> Volver a Recursos</a></div>
       <h1>Presupuesto de obra orientativo</h1>
       <p>Herramienta de apoyo para estimar materiales, mano de obra, márgenes e impuestos básicos. Úsala como referencia inicial, no como presupuesto definitivo.</p>
     </div>
@@ -253,7 +255,7 @@
 
         <!-- RESULTADOS -->
         <div class="results">
-          <h3>📊 Resumen orientativo</h3>
+          <h3>Resumen orientativo</h3>
           <div class="result-grid">
             <div class="result-item">
               <div class="result-label">Total Materiales (inc. merma)</div>
@@ -312,9 +314,9 @@
           </div>
 
           <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;margin-top:20px;">
-            <button type="button" id="downloadPdf" class="btn-cal" style="background:#5AD1E5;color:#2E4A5A;">📄 Descargar resumen en PDF</button>
-            <button type="button" id="downloadCsv" class="btn-cal" style="background:#f4f7f9;color:#2E4A5A;border:1px solid #dfe6e9;">📊 Descargar datos en CSV</button>
-            <button type="button" id="resetForm" class="btn-cal" style="background:#f4f7f9;color:#2E4A5A;border:1px solid #dfe6e9;">🔄 Limpiar datos</button>
+            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Descargar resumen en PDF</button>
+            <button type="button" id="downloadCsv" class="btn-cal ae-tool-button ae-tool-button--secondary">Descargar datos en CSV</button>
+            <button type="button" id="resetForm" class="btn-cal ae-tool-button ae-tool-button--secondary">Limpiar datos</button>
           </div>
           <div class="cta-section">
             <div class="cta-title">🔧 ¿Quieres ordenar mejor tus presupuestos de obra?</div>

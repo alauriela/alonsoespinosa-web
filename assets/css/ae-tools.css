@@ -1,0 +1,79 @@
+/* Screen-only styling shared by the six tools in Recursos. */
+.ae-tool-identity { display:none; }
+@media screen {
+  body.ae-refresh.ae-tool-page :is(.calculator-header,.tool-header,.article-header) {
+    background:linear-gradient(120deg,#f8f0e2 0%,var(--ae-white) 58%);
+    border-top:2px solid #b0864a;
+    text-align:start;
+    padding:clamp(22px,4vw,47px);
+  }
+  .ae-tool-page .calculator-header .wrap { padding-inline:0; max-width:100%; }
+  .ae-tool-page .calculator-header .header-text { width:100%; }
+  .ae-tool-page .article-header .meta-cat { display:none; }
+  .ae-tool-page :is(.calculator-header,.tool-header,.article-header) h1 {
+    margin:0 0 .65rem;
+    font-size:clamp(28px,3.8vw,46px);
+  }
+  .ae-tool-page :is(.calculator-header,.tool-header,.article-header) p {
+    margin-left:0;
+    margin-right:0;
+    max-width:68ch;
+  }
+  .ae-tool-identity {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px 16px;
+    margin-bottom:clamp(12px,2vw,20px);
+  }
+  .ae-tool-sector {
+    display:flex; align-items:center; gap:12px;
+    color:#76552a; font-size:.72rem; font-weight:750;
+    letter-spacing:.075em; text-transform:uppercase;
+  }
+  .ae-tool-sector-icon {
+    flex:none; width:44px; height:44px; display:grid; place-items:center;
+    background:#f0e5d4; color:#76552a; border:1px solid #dac6a8;
+    border-radius:9px;
+  }
+  .ae-tool-sector-icon svg { width:24px; height:24px; }
+  .ae-tool-back {
+    min-height:44px; display:inline-flex; align-items:center; gap:.4rem;
+    color:#76552a; font-size:.86rem; font-weight:700;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  .ae-tool-page :is(.calculator-content,.tool-content,.article-body) { background:var(--ae-white); }
+  .ae-tool-page :is(.form-section,.section) > :is(h2,h3) {
+    color:var(--ae-night); font-family:Lora,Georgia,serif;
+    border-inline-start:2px solid #b0864a; padding-inline-start:10px;
+  }
+  .ae-tool-page :is(.input-group,.form-group) :is(input:not([type=checkbox],[type=radio]),select,textarea):not([readonly]):not(:disabled) {
+    border-color:#cdbfae; background:#fffefa;
+  }
+  .ae-tool-page :is(.input-group,.form-group) :is(input,select,textarea):focus { border-color:#76552a; }
+  .ae-tool-page .results {
+    background:#f7f0e4; border:1px solid #dfcfb7;
+    border-top:2px solid #b0864a; border-radius:12px;
+  }
+  .ae-tool-page .result-item {
+    padding:clamp(10px,1.3vw,16px);
+    border:1px solid #e6dac8; border-radius:9px; background:#fffdfa;
+    min-width:0;
+  }
+  .ae-tool-page .result-value { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  .ae-tool-page .result-value.highlight { color:#76552a; }
+  .ae-tool-page .progress-bar { background:#eadfce; }
+  .ae-tool-page .progress-fill { background:linear-gradient(90deg,#95652e,#b59250); }
+  .ae-tool-page .cta-section { background:var(--ae-night); }
+  .ae-tool-page .cta-section .btn-cal { color:var(--ae-night); background:#e6c690; }
+  .ae-tool-page .cta-section .btn-cal:hover { background:#f1d8ae; }
+  .ae-tool-page :is(.btn-print,.btn-reset,.btn-add,.btn-action,.ae-tool-button) {
+    border-radius:6px; min-height:44px; white-space:normal;
+  }
+  .ae-tool-page .ae-tool-button--primary { background:var(--ae-night); color:var(--ae-white); }
+  .ae-tool-page .ae-tool-button--primary:hover { background:#273b51; color:var(--ae-white); }
+  .ae-tool-page .ae-tool-button--secondary { background:var(--ae-white); color:var(--ae-night); border:1px solid #aa8657; }
+  .ae-tool-page .ae-tool-button--secondary:hover { background:#f3e7d4; color:var(--ae-night); }
+  .ae-tool-page .booking-section { background:#f7f0e4; border-color:#dfcfb7; }
+}

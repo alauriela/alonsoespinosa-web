@@ -702,13 +702,14 @@
 
   </style>
 <link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
+<link rel="stylesheet" href="/assets/css/ae-tools.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 {% include ae-social.html %}
 </head>
-<body class="ae-refresh">
+<body class="ae-refresh ae-tool-page">
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
@@ -761,7 +762,8 @@
     <div class="calculator-header">
       <!-- Wrapper para que el texto quede agrupado a la izquierda en print -->
       <div class="header-text">
-        <h1>🍽️ Checklist de apertura en hostelería</h1>
+        <div class="ae-tool-identity"><span class="ae-tool-sector"><span class="ae-tool-sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 11V4h14v16H5v-6m3-5 1.5 1.5L12 8m2 1.5h2M8 15l1.5 1.5L12 14m2 1.5h2M9 2h6v4H9z"/></svg></span>Hostelería</span><a class="ae-tool-back" href="/recursos/"><span aria-hidden="true">←</span> Volver a Recursos</a></div>
+      <h1>Checklist de apertura en hostelería</h1>
         <p>Guía práctica para revisar tareas de apertura y reducir olvidos en sala o cocina.</p>
         <!-- Fecha solo visible en el PDF -->
         <span class="print-date print-only" id="printDate"></span>
@@ -785,7 +787,7 @@
 
         <!-- ══ SECCIÓN COCINA ══════════════════════════════════ -->
         <div class="form-section">
-          <h3>👨‍🍳 Cocina</h3>
+          <h3>Cocina</h3>
 
           <div class="form-group">
             <label style="margin-bottom: 15px;">Higiene y Limpieza</label>
@@ -852,7 +854,7 @@
 
         <!-- ══ SECCIÓN SALA ════════════════════════════════════ -->
         <div class="form-section">
-          <h3>🪑 Sala</h3>
+          <h3>Sala</h3>
 
           <div class="form-group">
             <label style="margin-bottom: 15px;">Ambiente y Preparación</label>
@@ -919,7 +921,7 @@
 
         <!-- ══ RESULTADOS ══════════════════════════════════════ -->
         <div class="results">
-          <h3>📊 Estado de revisión</h3>
+          <h3>Estado de revisión</h3>
           
           <div class="result-grid">
             <div class="result-item">

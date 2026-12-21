@@ -378,13 +378,14 @@
 
   </style>
 <link rel="stylesheet" href="/assets/css/ae-noche-dorado.css">
+<link rel="stylesheet" href="/assets/css/ae-tools.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 {% include ae-social.html %}
 </head>
-<body class="ae-refresh">
+<body class="ae-refresh ae-tool-page">
 
   <div id="stickyBar" class="sticky-bar">
     <div class="wrap sticky-inner">
@@ -434,7 +435,8 @@
 <div class="wrap">
   <div class="calculator-container">
     <div class="calculator-header">
-      <h1>☀️ Calculadora solar orientativa</h1>
+      <div class="ae-tool-identity"><span class="ae-tool-sector"><span class="ae-tool-sector-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="17.5" cy="6.5" r="2.4"/><path d="M17.5 2v1m0 7v1m-4.5-4.5h1m7 0h1M5 11h10l4 8H2l3-8Zm-1.6 4h13.8M8 11l-1.5 8M12 11l1.5 8M8 22h5m-2.5-3v3"/></svg></span>Energías renovables</span><a class="ae-tool-back" href="/recursos/"><span aria-hidden="true">←</span> Volver a Recursos</a></div>
+      <h1>Calculadora solar orientativa</h1>
       <p>Herramienta de apoyo para estimar costes, márgenes y variables básicas antes de preparar una propuesta fotovoltaica.</p>
       <p style="font-size:0.92rem;opacity:0.85;margin-top:10px;">Funciona como simulación interna: no envía los datos a terceros. Evita introducir datos personales o información sensible.</p>
     </div>
@@ -543,7 +545,7 @@
         <div class="divider"></div>
 
         <div class="results">
-          <h3>📊 Resumen orientativo</h3>
+          <h3>Resumen orientativo</h3>
           
           <div class="result-grid">
             <div class="result-item">
@@ -590,8 +592,8 @@
           </div>
 
           <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;margin-top:20px;">
-            <button type="button" id="downloadPdf" class="btn-cal" style="background:#5AD1E5;color:#2E4A5A;">📄 Descargar resumen orientativo en PDF</button>
-            <button type="button" id="resetForm" class="btn-cal" style="background:#f4f7f9;color:#2E4A5A;border:1px solid #dfe6e9;">🔄 Limpiar datos</button>
+            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Descargar resumen orientativo en PDF</button>
+            <button type="button" id="resetForm" class="btn-cal ae-tool-button ae-tool-button--secondary">Limpiar datos</button>
           </div>
           <div class="cta-section">
             <div class="cta-title">🔧 ¿Quieres ordenar mejor tus presupuestos solares?</div>
