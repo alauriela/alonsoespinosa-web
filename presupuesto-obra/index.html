@@ -314,7 +314,7 @@
           </div>
 
           <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;margin-top:20px;">
-            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Descargar resumen en PDF</button>
+            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Imprimir o guardar resumen como PDF</button>
             <button type="button" id="downloadCsv" class="btn-cal ae-tool-button ae-tool-button--secondary">Descargar datos en CSV</button>
             <button type="button" id="resetForm" class="btn-cal ae-tool-button ae-tool-button--secondary">Limpiar datos</button>
           </div>
@@ -495,12 +495,13 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
     const ivaT = escapeHTML(document.getElementById('ivaTotal').innerText || document.getElementById('ivaTotal').textContent);
     const totalPres = escapeHTML(document.getElementById('totalPresupuesto').innerText || document.getElementById('totalPresupuesto').textContent);
     const margenP = escapeHTML(document.getElementById('margenPorcentaje').innerText || document.getElementById('margenPorcentaje').textContent);
+    const preview = window.open('', '_blank');
+    if (!preview) {
+      alert('Permite las ventanas emergentes para abrir el resumen imprimible.');
+      return;
+    }
+    preview.opener = null;
     const element = document.createElement('div');
-    element.style.position = 'absolute';
-    element.style.left = '-9999px';
-    element.style.top = '0';
-    element.style.width = '800px';
-    document.body.appendChild(element);
 
     element.innerHTML = `
       <div style="font-family: 'Lora', Georgia, serif; color: #1a1a1a; padding: 40px; background: white;">
@@ -579,23 +580,15 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
       </div>
     `;
     
-    const opt = {
-      margin: 0,
-      filename: `presupuesto-obra-orientativo-${new Date().toISOString().split('T')[0]}.pdf`,
-      image: { type: 'jpeg', quality: 1.0 },
-      html2canvas: { 
-        scale: 2, 
-        useCORS: true, 
-        letterRendering: true,
-        logging: false,
-        backgroundColor: '#ffffff'
-      },
-      jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
-    };
-    
-    html2pdf().set(opt).from(element).save().then(() => {
-      document.body.removeChild(element);
-    });
+    const previewDoc = preview.document;
+    previewDoc.open();
+    previewDoc.write(
+      '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Resumen orientativo · Alonso &amp; Espinosa</title>' +
+      '<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;color:#1a1a1a}img{max-width:100%;object-fit:contain}td{overflow-wrap:anywhere}body,div,td{print-color-adjust:exact;-webkit-print-color-adjust:exact}table{break-inside:avoid}</style></head><body>' +
+      element.innerHTML + '</body></html>'
+    );
+    preview.addEventListener('load', () => { preview.focus(); preview.print(); }, { once: true });
+    previewDoc.close();
   });
   
   // Función para exportar a CSV
@@ -666,3 +659,4 @@ document.getElementById('downloadPdf').addEventListener('click', function() {
 
 </body>
 </html>
+

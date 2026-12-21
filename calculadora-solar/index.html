@@ -615,7 +615,7 @@
           </div>
 
           <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;margin-top:20px;">
-            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Descargar resumen orientativo en PDF</button>
+            <button type="button" id="downloadPdf" class="btn-cal ae-tool-button ae-tool-button--primary">Imprimir o guardar resumen como PDF</button>
             <button type="button" id="resetForm" class="btn-cal ae-tool-button ae-tool-button--secondary">Limpiar datos</button>
           </div>
           <div class="cta-section">
@@ -637,7 +637,6 @@
 
 {% include ae-footer.html %}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -813,13 +812,13 @@ const safeTotalLabor = escapeHTML(totalLabor.textContent);
 const safeTotalCost = escapeHTML(totalCost.textContent);
 const safeMarginAmount = escapeHTML(marginAmount.textContent);
 
-const element = document.createElement('div');
-// Añadir al DOM temporalmente pero fuera de la vista para que html2pdf pueda renderizarlo correctamente
-element.style.position = 'absolute';
-element.style.left = '-9999px';
-element.style.top = '0';
-element.style.width = '800px'; // Ancho fijo para consistencia
-document.body.appendChild(element);
+const preview = window.open('', '_blank');
+    if (!preview) {
+      alert('Permite las ventanas emergentes para abrir el resumen imprimible.');
+      return;
+    }
+    preview.opener = null;
+    const element = document.createElement('div');
 
     element.innerHTML = `
       <div style="font-family: 'Lora', Georgia, serif; color: #1a1a1a; padding: 40px; background: white;">
@@ -887,17 +886,15 @@ document.body.appendChild(element);
       </div>
     `;
     
-    const opt = {
-      margin: 10,
-      filename: `resumen-solar-orientativo-${clientNameRaw.replace(/\s+/g, '-')}-${new Date().toISOString().split('T')[0]}.pdf`,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, allowTaint: true, useCORS: true },
-      jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
-    };
-    
-    html2pdf().set(opt).from(element).save().then(() => {
-      document.body.removeChild(element);
-    });
+    const previewDoc = preview.document;
+    previewDoc.open();
+    previewDoc.write(
+      '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Resumen orientativo · Alonso &amp; Espinosa</title>' +
+      '<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;color:#1a1a1a}img{max-width:100%;object-fit:contain}td{overflow-wrap:anywhere}body,div,td{print-color-adjust:exact;-webkit-print-color-adjust:exact}table{break-inside:avoid}</style></head><body>' +
+      element.innerHTML + '</body></html>'
+    );
+    preview.addEventListener('load', () => { preview.focus(); preview.print(); }, { once: true });
+    previewDoc.close();
   });
   
   // Función para limpiar datos
@@ -919,3 +916,4 @@ document.body.appendChild(element);
 
 </body>
 </html>
+
